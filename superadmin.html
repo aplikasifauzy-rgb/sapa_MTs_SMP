@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SAPA GREGED — Dashboard Super Admin Pusat</title>
-  <link rel="stylesheet" href="assets/style.css?v=9.0" />
+  <link rel="stylesheet" href="assets/style.css?v=2.1" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="config.js"></script>
-  <script src="assets/app-core.js?v=9.0"></script>
+  <script src="assets/app-core.js?v=2.1"></script>
 </head>
 <body>
   <header class="topbar no-print">
     <div class="brand-wrap">
       <button class="menu-toggle-btn" onclick="window.toggleMobileSidebar()" aria-label="Menu">&#9776;</button>
-      <div style="width:38px;height:38px;border-radius:10px;background:#facc15;color:#064e3b;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">SA</div>
+      <div style="width:38px;height:38px;border-radius:10px;background:#facc15;color:#09090b;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;">SA</div>
       <div style="min-width:0;">
         <div style="font-weight:800;font-size:15px;">SAPA GREGED — SUPER ADMIN</div>
-        <div id="saUser" style="font-size:11.5px;color:#d1fae5;">Independen — Monitoring Kecamatan</div>
+        <div id="saUser" style="font-size:11.5px;color:#fef08a;">Independen — Monitoring Kecamatan</div>
       </div>
     </div>
     <div class="flex" style="gap:6px;">
@@ -86,7 +86,7 @@
           </div>
           <div id="wrapSaBriefing" class="hidden" style="margin-top:12px;">
             <div class="flex-between" style="margin-bottom:8px;">
-              <strong style="color:#064e3b;">Hasil Executive Briefing Kecamatan</strong>
+              <strong style="color:#09090b;">Hasil Executive Briefing Kecamatan</strong>
               <div class="flex" style="gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" onclick="downloadBriefingSaDoc()">Download Word (.doc)</button>
                 <button type="button" class="btn btn-yellow btn-sm" onclick="cetakBriefingSa()">Cetak (F4)</button>
@@ -154,7 +154,7 @@
           </p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nama Lengkap</th><th>Email</th><th>Role / Peran</th><th>Kelas Ampu</th><th>Mapel Ampu</th><th>Kunci Absensi</th><th>Kunci Admin</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Nama Lengkap</th><th>Email</th><th>Role / Peran</th><th>Kelas Mengajar</th><th>Mapel Ampu</th><th>Wali Kelas</th><th>Kunci Absensi</th><th>Kunci Admin</th><th>Status</th><th>Aksi</th></tr></thead>
               <tbody id="tbSaGuru"></tbody>
             </table>
           </div>
@@ -172,9 +172,9 @@
           <div id="saNfcTargetBox" class="alert-box" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div>
               <div style="font-size:11.5px;text-transform:uppercase;font-weight:700;color:#854d0e;">Target Siswa Aktif untuk Didaftarkan Kartunya:</div>
-              <div id="saNfcTargetLabel" style="font-size:16px;font-weight:800;color:#064e3b;margin-top:2px;">Belum ada siswa dipilih — klik tombol "Pilih &amp; Scan" pada daftar di bawah</div>
+              <div id="saNfcTargetLabel" style="font-size:16px;font-weight:800;color:#09090b;margin-top:2px;">Belum ada siswa dipilih — klik tombol "Pilih &amp; Scan" pada daftar di bawah</div>
             </div>
-            <label style="display:flex;align-items:center;gap:6px;font-weight:700;color:#064e3b;cursor:pointer;background:#fff;padding:8px 12px;border-radius:10px;border:1.5px solid #d1fae5;">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700;color:#09090b;cursor:pointer;background:#fff;padding:8px 12px;border-radius:10px;border:1.5px solid #fef08a;">
               <input type="checkbox" id="chkSaAutoNext" checked /> Mode Auto-Next (Otomatis siswa berikutnya)
             </label>
           </div>
@@ -245,7 +245,7 @@
             <div class="card-title">Daftar Master Materi Global (<span id="totGlobalAtp">0</span>)</div>
             <button type="button" class="btn btn-outline btn-sm" onclick="resetFilterAtpSa()">Reset Filter</button>
           </div>
-          <div class="grid-3" style="margin-bottom:12px;background:#ecfdf5;padding:12px;border-radius:10px;">
+          <div class="grid-3" style="margin-bottom:12px;background:#fefce8;padding:12px;border-radius:10px;">
             <div class="form-group" style="margin:0;">
               <label>Filter Kelas</label>
               <select id="saAtpFltKelas" class="input" onchange="onSaAtpKelasFilterChange()">
@@ -405,7 +405,7 @@
             <div class="form-group">
               <label>Sasaran Penerima:</label>
               <div class="flex" style="gap:16px;flex-wrap:wrap;padding:6px 0;">
-                <label style="display:flex;align-items:center;gap:6px;font-weight:700;color:#047857;cursor:pointer;"><input type="checkbox" id="chkSaSemua" checked onchange="toggleSemuaTargetSa(this)" /> Semua Role</label>
+                <label style="display:flex;align-items:center;gap:6px;font-weight:700;color:#18181b;cursor:pointer;"><input type="checkbox" id="chkSaSemua" checked onchange="toggleSemuaTargetSa(this)" /> Semua Role</label>
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="chk-sa-role" value="admin" checked /> Admin Sekolah</label>
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="chk-sa-role" value="pendidik" checked /> Guru &amp; Kepsek</label>
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" class="chk-sa-role" value="ortu" checked /> Orang Tua</label>
@@ -479,7 +479,7 @@
 
       <!-- 7. ARSIP & RESET TAHUN AJARAN + BACKUP KE GOOGLE DRIVE PER SEKOLAH -->
       <section id="sa-arsip" class="tab-panel hidden">
-        <div class="card" style="border-left:5px solid #047857;">
+        <div class="card" style="border-left:5px solid #18181b;">
           <div class="card-header">
             <div class="card-title">Backup Data Sekolah ke Google Drive (Otomatis Per Folder Sekolah)</div>
             <button type="button" id="btnBackupAllDrive" class="btn btn-blue btn-sm" onclick="backupSemuaSekolahKeDrive()">
@@ -519,7 +519,7 @@
 
       <!-- 8. PENGATURAN AKUN SUPER ADMIN -->
       <section id="sa-pengaturan" class="tab-panel hidden">
-        <div class="card" style="max-width:580px;border-left:5px solid #047857;">
+        <div class="card" style="max-width:580px;border-left:5px solid #18181b;">
           <div class="card-header"><div class="card-title">Pengaturan Akun Super Admin (Email &amp; Password)</div></div>
           <div class="alert-box" style="margin-bottom:14px;">
             Email login saat ini: <strong id="saEmailNow">-</strong>
@@ -549,7 +549,7 @@
   <div id="modalResetAkunSa" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:480px;">
       <div class="flex-between" style="margin-bottom:12px;">
-        <h3 style="color:#064e3b;">Edit Email &amp; Reset Password</h3>
+        <h3 style="color:#09090b;">Edit Email &amp; Reset Password</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalResetAkunSa').classList.add('hidden')">Tutup</button>
       </div>
       <div class="alert-box" style="margin-bottom:12px;">
@@ -667,7 +667,7 @@
           alerts.push(`<strong>${sk.nama_sekolah}</strong>: ${r.join(" • ")}`);
         }
         labelsS.push(sk.nama_sekolah.replace(/^SD\s*Negeri\s*/i, "SDN ").slice(0, 18));
-        valsHadir.push(pct); colsHadir.push(isLiburSek ? "#94a3b8" : (pct >= 85 ? "#047857" : (pct >= 70 ? "#facc15" : "#dc2626"))); valsJur.push(j);
+        valsHadir.push(pct); colsHadir.push(isLiburSek ? "#94a3b8" : (pct >= 85 ? "#18181b" : (pct >= 70 ? "#facc15" : "#dc2626"))); valsJur.push(j);
         const pctDisp = isLiburSek ? `<span class="badge badge-yellow">${isMingguToday ? 'Minggu' : 'Libur'}</span>` : `<strong>${pct}%</strong>`;
         const katDisp = isLiburSek && !isLow
           ? `<span class="badge badge-yellow">Libur / Nonaktif</span>`
@@ -679,8 +679,8 @@
       document.getElementById("saAlertBox").innerHTML = alerts.length ? alerts.map(a => `<div class="alert-box alert-error" style="margin-bottom:8px;padding:10px 12px;">${a}</div>`).join("") : `<div class="alert-box alert-success">Seluruh sekolah memiliki performa optimal!</div>`;
 
       renderChart("hadir", "chartSaHadir", { type: "bar", data: { labels: labelsS, datasets: [{ label: "% Hadir", data: valsHadir, backgroundColor: colsHadir, borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } } });
-      renderChart("dist", "chartSaDist", { type: "doughnut", data: { labels: ["Hadir","Sakit","Izin","Alpa","Belum"], datasets: [{ data: [totHadirAll,totSakitAll,totIzinAll,totAlpaAll,belumAbsen], backgroundColor: ["#047857","#facc15","#38bdf8","#dc2626","#cbd5e1"] }] }, options: { responsive: true, maintainAspectRatio: false } });
-      renderChart("jur", "chartSaJurnal", { type: "bar", data: { labels: labelsS, datasets: [{ label: "Jurnal", data: valsJur, backgroundColor: "#059669", borderRadius: 6 }] }, options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+      renderChart("dist", "chartSaDist", { type: "doughnut", data: { labels: ["Hadir","Sakit","Izin","Alpa","Belum"], datasets: [{ data: [totHadirAll,totSakitAll,totIzinAll,totAlpaAll,belumAbsen], backgroundColor: ["#18181b","#facc15","#38bdf8","#dc2626","#cbd5e1"] }] }, options: { responsive: true, maintainAspectRatio: false } });
+      renderChart("jur", "chartSaJurnal", { type: "bar", data: { labels: labelsS, datasets: [{ label: "Jurnal", data: valsJur, backgroundColor: "#27272a", borderRadius: 6 }] }, options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
 
       document.getElementById("tbSaSekolah").innerHTML = SA.sekolahList.map(sk => `<tr>
         <td>${sk.npsn}</td>
@@ -738,9 +738,9 @@
     function renderLogoListPreview() {
       document.getElementById("badgeCountLogo").textContent = `${SA.logoList.length} / 20 Logo`;
       document.getElementById("previewLogoList").innerHTML = SA.logoList.map((l, idx) => `
-        <div style="border:1.5px solid #d1fae5;border-radius:12px;padding:10px;width:130px;text-align:center;background:#fff;">
+        <div style="border:1.5px solid #fef08a;border-radius:12px;padding:10px;width:130px;text-align:center;background:#fff;">
           <img src="${l.url}" alt="${l.nama}" class="logo-circle" style="margin-bottom:6px;" />
-          <div style="font-size:12px;font-weight:700;color:#064e3b;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.nama}</div>
+          <div style="font-size:12px;font-weight:700;color:#09090b;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l.nama}</div>
           <button class="btn btn-danger btn-sm" style="width:100%;" onclick="hapusLogoStrip(${idx})">Hapus</button>
         </div>`).join("") || `<p style="font-size:13px;color:#64748b;">Belum ada logo. Landing page tampil biru bersih.</p>`;
     }
@@ -1045,6 +1045,7 @@
           <td>${g.role === 'kepsek' ? '<span class="badge badge-blue">kepsek</span><br><small>Kepala Sekolah</small>' : `<select class="input" style="width:125px;min-height:36px;padding:4px;font-weight:600;" onchange="ubahPeranGuruSa('${g.id}', this.value)"><option value="Guru Kelas" ${g.peran_guru!=='Guru Mapel'?'selected':''}>Guru Kelas</option><option value="Guru Mapel" ${g.peran_guru==='Guru Mapel'?'selected':''}>Guru Mapel</option></select>`}</td>
           <td>${g.role === 'kepsek' ? '<span class="badge badge-yellow">Semua Kelas (Dashboard)</span>' : `<input class="input" style="width:90px;min-height:36px;padding:4px;" value="${g.kelas_pengampu || ''}" onchange="updateGuruSa('${g.id}', {kelas_pengampu: this.value.trim()})" />`}</td>
           <td>${g.role === 'kepsek' ? '-' : `<input class="input" style="width:120px;min-height:36px;padding:4px;" placeholder="${g.peran_guru==='Guru Mapel'?'Isi mapel...':'Wali Kelas'}" value="${g.mapel_pengampu || ''}" onchange="updateGuruSa('${g.id}', {mapel_pengampu: this.value.trim()})" />`}</td>
+          <td>${g.role === 'kepsek' ? '-' : `<input class="input" style="width:72px;min-height:36px;padding:4px;text-transform:uppercase;" placeholder="-" value="${g.wali_kelas_rombel || ''}" onchange="updateGuruSa('${g.id}', {wali_kelas_rombel: this.value.trim().toUpperCase()})" />`}</td>
           <td>
             ${g.role === 'pendidik' ? `<button type="button" class="btn btn-sm ${g.kunci_absensi?'btn-danger':'btn-outline'}" onclick="toggleKunciPersonalGuru('${g.id}','kunci_absensi',${!!g.kunci_absensi})">${g.kunci_absensi?'Terkunci':'Terbuka'}</button>` : '-'}
           </td>
@@ -1058,7 +1059,7 @@
             <button class="btn btn-outline btn-sm" onclick="toggleGuruSa('${g.id}','${g.status}')">${g.status==='Aktif'?'Nonaktif':'Aktifkan'}</button>
             <button class="btn btn-danger btn-sm" onclick="hapusGuruSa('${g.id}','${g.nama_lengkap.replace(/'/g,"")}')">Hapus</button>
           </td>
-        </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;">Belum ada akun guru pada sekolah ini.</td></tr>`;
+        </tr>`).join("") || `<tr><td colspan="10" style="text-align:center;">Belum ada akun guru pada sekolah ini.</td></tr>`;
     }
 
     async function updateGuruSa(id, fields) {

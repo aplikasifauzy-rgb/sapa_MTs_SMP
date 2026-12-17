@@ -125,7 +125,7 @@
           return `
             <div class="announce-card ${p.pembuat_role === 'superadmin' ? 'pusat' : ''}">
               <div class="flex-between" style="margin-bottom:4px;">
-                <strong style="color:#064e3b;font-size:14px;">${p.judul}</strong>
+                <strong style="color:#09090b;font-size:14px;">${p.judul}</strong>
                 <span class="badge ${lb.cls}">${lb.text} • ${window.formatTanggalID(p.created_at)}</span>
               </div>
               <div style="font-size:13.5px;color:#334155;white-space:pre-wrap;">${p.isi}</div>
@@ -158,7 +158,7 @@
       modal.innerHTML = `
         <div class="modal-box" style="max-width:560px;">
           <div class="flex-between" style="margin-bottom:12px;">
-            <h3 style="color:#064e3b;">Notifikasi &amp; Pengumuman</h3>
+            <h3 style="color:#09090b;">Notifikasi &amp; Pengumuman</h3>
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalNotifLoncengGlobal').classList.add('hidden')">Tutup</button>
           </div>
           <div id="listNotifLoncengGlobal"></div>
@@ -174,7 +174,7 @@
         return `
           <div class="announce-card ${p.pembuat_role === 'superadmin' ? 'pusat' : ''}" style="margin-bottom:10px;">
             <div class="flex-between" style="margin-bottom:4px;">
-              <strong style="color:#064e3b;font-size:14px;">${p.judul}</strong>
+              <strong style="color:#09090b;font-size:14px;">${p.judul}</strong>
               <span class="badge ${lb.cls}">${lb.text} • ${window.formatTanggalID(p.created_at)}</span>
             </div>
             <div style="font-size:13.5px;color:#334155;white-space:pre-wrap;">${p.isi}</div>
@@ -419,7 +419,7 @@
         th { background-color: #e2e8f0; font-weight: bold; text-align: left; }
         .kop-surat { text-align: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 12px; }
         .print-title { text-align: center; font-weight: bold; font-size: 13pt; margin: 10px 0 14px; text-transform: uppercase; }
-        .doc-h2 { font-size: 11.5pt; font-weight: bold; text-transform: uppercase; background-color: #f1f5f9; border-left: 4px solid #064e3b; padding: 5px 8px; margin: 14px 0 8px; }
+        .doc-h2 { font-size: 11.5pt; font-weight: bold; text-transform: uppercase; background-color: #f1f5f9; border-left: 4px solid #09090b; padding: 5px 8px; margin: 14px 0 8px; }
         .doc-h3 { font-size: 11pt; font-weight: bold; margin: 10px 0 5px; color: #0f172a; }
         .doc-p { margin: 0 0 6px; text-align: justify; }
         .doc-list { margin: 4px 0 8px 22px; padding: 0; }
@@ -1357,7 +1357,7 @@
       if (/asesmen|ujian/i.test(k)) return { bg: "#fef3c7", fg: "#92400e", badge: "badge-yellow" };
       if (/rapor/i.test(k)) return { bg: "#dcfce7", fg: "#166534", badge: "badge-green" };
       if (/rapat|internal/i.test(k)) return { bg: "#ede9fe", fg: "#5b21b6", badge: "badge-blue" };
-      return { bg: "#d1fae5", fg: "#064e3b", badge: "badge-blue" };
+      return { bg: "#fef08a", fg: "#09090b", badge: "badge-blue" };
     };
 
     const getEventsOn = (iso) => list.filter(ev => {
@@ -1404,7 +1404,7 @@
       return `<div class="kal-agenda-item" style="border-left-color:${c.fg};">
         <div class="flex-between">
           <div>
-            <strong style="color:#064e3b;font-size:14px;">${_escHtml(ev.judul)}</strong>
+            <strong style="color:#09090b;font-size:14px;">${_escHtml(ev.judul)}</strong>
             <div style="font-size:12px;color:#475569;margin-top:2px;">${tglDisp}</div>
           </div>
           <div class="flex" style="gap:5px;flex-wrap:wrap;align-items:center;">
@@ -1418,10 +1418,10 @@
     }).join("") : `<p style="color:#64748b;font-size:13px;">Tidak ada agenda kalender pada bulan ${bulanNames[month - 1]} ${year}.</p>`;
 
     el.innerHTML = `
-      <div style="font-weight:800;color:#064e3b;margin-bottom:8px;font-size:15px;">${bulanNames[month - 1]} ${year}</div>
+      <div style="font-weight:800;color:#09090b;margin-bottom:8px;font-size:15px;">${bulanNames[month - 1]} ${year}</div>
       <div class="kal-grid">${dayHeaders}${cells}</div>
       <div style="margin-top:14px;">
-        <div style="font-weight:700;color:#064e3b;margin-bottom:8px;font-size:13.5px;">Daftar Agenda Bulan ${bulanNames[month - 1]} ${year} (${monthEvents.length})</div>
+        <div style="font-weight:700;color:#09090b;margin-bottom:8px;font-size:13.5px;">Daftar Agenda Bulan ${bulanNames[month - 1]} ${year} (${monthEvents.length})</div>
         ${agendaHtml}
       </div>`;
   };
@@ -1443,11 +1443,11 @@
       modal.innerHTML = `
         <div class="modal-box" style="max-width:480px;text-align:center;">
           <div class="flex-between" style="margin-bottom:10px;text-align:left;">
-            <h3 style="color:#064e3b;">Meja Supervisi Digital (QR Code)</h3>
+            <h3 style="color:#09090b;">Meja Supervisi Digital (QR Code)</h3>
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalQrSupervisiGlobal').classList.add('hidden')">Tutup</button>
           </div>
           <p id="qrSupMeta" style="font-size:13px;color:#475569;margin-bottom:12px;"></p>
-          <div style="background:#ecfdf5;padding:16px;border-radius:14px;display:inline-block;border:2px solid #facc15;margin-bottom:12px;">
+          <div style="background:#fefce8;padding:16px;border-radius:14px;display:inline-block;border:2px solid #facc15;margin-bottom:12px;">
             <img id="qrSupImg" alt="QR Meja Supervisi" style="width:220px;height:220px;display:block;border-radius:8px;background:#fff;" />
           </div>
           <div style="font-size:12px;color:#64748b;margin-bottom:10px;">

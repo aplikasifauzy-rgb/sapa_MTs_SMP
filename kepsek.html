@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SAPA GREGED — Dashboard Kepala Sekolah</title>
-  <link rel="stylesheet" href="assets/style.css?v=9.0" />
+  <link rel="stylesheet" href="assets/style.css?v=2.1" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="config.js"></script>
-  <script src="assets/app-core.js?v=9.0"></script>
+  <script src="assets/app-core.js?v=2.1"></script>
 </head>
 <body>
   <header class="topbar no-print">
@@ -18,7 +18,7 @@
       <img id="ksLogo" class="brand-logo hidden" alt="Logo" />
       <div style="min-width:0;">
         <div id="ksSekolah" style="font-weight:800;font-size:15px;">SAPA GREGED — Kepala Sekolah</div>
-        <div id="ksUser" style="font-size:11.5px;color:#d1fae5;">Analitik Kehadiran &amp; Supervisi</div>
+        <div id="ksUser" style="font-size:11.5px;color:#fef08a;">Analitik Kehadiran &amp; Supervisi</div>
       </div>
     </div>
     <div class="flex" style="gap:6px;">
@@ -78,7 +78,7 @@
       </section>
 
       <section id="ks-presensi" class="tab-panel hidden">
-        <div class="card" style="border-left:5px solid #047857;">
+        <div class="card" style="border-left:5px solid #18181b;">
           <div class="card-header">
             <div class="card-title">Filter Detail Presensi Peserta Didik</div>
             <div class="flex" style="gap:8px;flex-wrap:wrap;">
@@ -201,7 +201,7 @@
       </section>
 
       <section id="ks-akademik" class="tab-panel hidden">
-        <div class="card" style="border-left:5px solid #047857;">
+        <div class="card" style="border-left:5px solid #18181b;">
           <div class="card-header">
             <div class="card-title">Filter Capaian Nilai Peserta Didik</div>
             <div class="flex" style="gap:8px;flex-wrap:wrap;">
@@ -292,7 +292,7 @@
       </section>
       <!-- PETA KETERCAPAIAN KURIKULUM & AI EXECUTIVE BRIEFING (KEPSEK v8.0) -->
       <section id="ks-kurikulum" class="tab-panel hidden">
-        <div class="card" style="border-left:5px solid #047857;">
+        <div class="card" style="border-left:5px solid #18181b;">
           <div class="card-header">
             <div class="card-title">Peta Ketercapaian Kurikulum Real-Time (Master Materi vs Jurnal Guru)</div>
             <div class="flex" style="gap:8px;align-items:center;">
@@ -326,7 +326,7 @@
           </div>
           <div id="wrapKsBriefing" class="hidden" style="margin-top:12px;">
             <div class="flex-between" style="margin-bottom:8px;">
-              <strong style="color:#064e3b;">Hasil Executive Briefing Supervisi Sekolah</strong>
+              <strong style="color:#09090b;">Hasil Executive Briefing Supervisi Sekolah</strong>
               <div class="flex" style="gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" onclick="downloadBriefingKsDoc()">Download Word (.doc)</button>
                 <button type="button" class="btn btn-yellow btn-sm" onclick="cetakBriefingKs()">Cetak (F4)</button>
@@ -414,7 +414,7 @@
 
       <!-- PENGATURAN AKUN KEPALA SEKOLAH -->
       <section id="ks-pengaturan" class="tab-panel hidden">
-        <div class="card" style="max-width:580px;border-left:5px solid #047857;">
+        <div class="card" style="max-width:580px;border-left:5px solid #18181b;">
           <div class="card-header"><div class="card-title">Pengaturan Akun Kepala Sekolah (Email &amp; Password)</div></div>
           <div class="alert-box" style="margin-bottom:14px;">
             Email login saat ini: <strong id="ksEmailNow">-</strong>
@@ -505,7 +505,7 @@
         const h = pk.filter(p => p.status === "H").length, s = pk.filter(p => p.status === "S").length, i = pk.filter(p => p.status === "I").length, a = pk.filter(p => p.status === "A").length;
         const pct = tot ? Math.round((h / tot) * 100) : 0;
         const stLibK = window.getStatusLiburTanggal(today, k, KS.hariLibur || []);
-        labelsK.push("Kls " + k); valsK.push(pct); colorsK.push(stLibK.libur ? "#94a3b8" : (pct >= 85 ? "#047857" : (pct >= 70 ? "#facc15" : "#dc2626")));
+        labelsK.push("Kls " + k); valsK.push(pct); colorsK.push(stLibK.libur ? "#94a3b8" : (pct >= 85 ? "#18181b" : (pct >= 70 ? "#facc15" : "#dc2626")));
         if (!stLibK.libur && pct < 80) { lowCount++; alerts.push(`<strong>Kelas ${k}</strong>: Kehadiran rendah (${pct}%).`); }
         const stBadgeHtml = stLibK.libur
           ? `<span class="badge badge-yellow">${stLibK.jenis === 'minggu' ? 'Minggu (Libur)' : 'Libur / Nonaktif'}</span>`
@@ -530,9 +530,9 @@
           dayVals.push(sList.length ? Math.round((hDay / sList.length) * 100) : 0);
         }
       }
-      renderChart("tren", "chartKsTren", { type: "line", data: { labels: days, datasets: [{ label: "% Kehadiran", data: dayVals, spanGaps: true, borderColor: "#047857", backgroundColor: "rgba(4,120,87,0.12)", fill: true, tension: 0.35 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } } });
+      renderChart("tren", "chartKsTren", { type: "line", data: { labels: days, datasets: [{ label: "% Kehadiran", data: dayVals, spanGaps: true, borderColor: "#18181b", backgroundColor: "rgba(24,24,27,0.12)", fill: true, tension: 0.35 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } } });
       const pendidikOnly = gList.filter(g => g.role === "pendidik"), gLabels = [], gVals = [], gCols = [];
-      pendidikOnly.forEach(g => { const cnt = jList.filter(j => j.guru_id === g.id).length; gLabels.push(g.nama_lengkap.split(",")[0].slice(0,18)); gVals.push(cnt); gCols.push(cnt===0?"#dc2626":"#059669"); if (cnt===0) alerts.push(`<strong>${g.nama_lengkap}</strong>: 0 Jurnal bulan ini.`); });
+      pendidikOnly.forEach(g => { const cnt = jList.filter(j => j.guru_id === g.id).length; gLabels.push(g.nama_lengkap.split(",")[0].slice(0,18)); gVals.push(cnt); gCols.push(cnt===0?"#dc2626":"#27272a"); if (cnt===0) alerts.push(`<strong>${g.nama_lengkap}</strong>: 0 Jurnal bulan ini.`); });
       renderChart("jurnal", "chartKsJurnalGuru", { type: "bar", data: { labels: gLabels, datasets: [{ label: "Jurnal", data: gVals, backgroundColor: gCols, borderRadius: 6 }] }, options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
       document.getElementById("ksAlertPerforma").innerHTML = alerts.length ? alerts.map(a => `<div class="alert-box alert-error" style="margin-bottom:8px;padding:10px 12px;">${a}</div>`).join("") : `<div class="alert-box alert-success">Seluruh kelas dan pendidik menunjukkan performa baik!</div>`;
     }
@@ -679,7 +679,7 @@
 
       const mLabels = Object.keys(byMapel).sort();
       const mVals = mLabels.map(m => byMapel[m].length ? Number((byMapel[m].reduce((a, b) => a + b, 0) / byMapel[m].length).toFixed(1)) : 0);
-      const mCols = mVals.map(v => v >= 80 ? "#047857" : (v >= 75 ? "#facc15" : "#dc2626"));
+      const mCols = mVals.map(v => v >= 80 ? "#18181b" : (v >= 75 ? "#facc15" : "#dc2626"));
       renderChart("nilai", "chartKsNilai", {
         type: "bar",
         data: { labels: mLabels, datasets: [{ label: "Rata-Rata Nilai", data: mVals, backgroundColor: mCols, borderRadius: 6 }] },
@@ -878,7 +878,7 @@
         data: {
           labels: tglKeys.map(t => t.slice(5)),
           datasets: [
-            { label: "Hadir", data: tglKeys.map(t => byDate[t].h), borderColor: "#047857", backgroundColor: "rgba(4,120,87,0.14)", fill: true, tension: 0.35 },
+            { label: "Hadir", data: tglKeys.map(t => byDate[t].h), borderColor: "#18181b", backgroundColor: "rgba(24,24,27,0.14)", fill: true, tension: 0.35 },
             { label: "Sakit/Izin/Alpa", data: tglKeys.map(t => byDate[t].nonH), borderColor: "#dc2626", backgroundColor: "rgba(220,38,38,0.1)", fill: true, tension: 0.35 }
           ]
         },
@@ -905,7 +905,7 @@
       });
       const kKeys = Object.keys(byKelas).sort();
       const kVals = kKeys.map(k => byKelas[k].tot ? Math.round((byKelas[k].h / byKelas[k].tot) * 100) : 0);
-      const kCols = kVals.map(v => v >= 85 ? "#047857" : (v >= 70 ? "#facc15" : "#dc2626"));
+      const kCols = kVals.map(v => v >= 85 ? "#18181b" : (v >= 70 ? "#facc15" : "#dc2626"));
       renderChart("detKelas", "chartKsDetKelas", {
         type: "bar",
         data: { labels: kKeys.map(k => "Kelas " + k), datasets: [{ label: "% Kehadiran", data: kVals, backgroundColor: kCols, borderRadius: 6 }] },
@@ -997,9 +997,9 @@
           const tuntasTopik = new Set(jList.filter(j => j.status_tuntas === "Tuntas").map(j => String(j.topik || j.materi || "").trim().toLowerCase()).filter(Boolean)).size;
           const pct = g.totalTopik ? Math.min(100, Math.round((tuntasTopik / g.totalTopik) * 100)) : 0;
           const fillCls = pct >= 70 ? "ok" : (pct >= 35 ? "warn" : "danger");
-          return `<div style="border:1px solid #d1fae5;border-radius:10px;padding:11px 13px;background:#fff;">
+          return `<div style="border:1px solid #fef08a;border-radius:10px;padding:11px 13px;background:#fff;">
             <div class="flex-between">
-              <div><strong style="color:#064e3b;">Kelas ${g.kelas} — ${g.mapel}</strong></div>
+              <div><strong style="color:#09090b;">Kelas ${g.kelas} — ${g.mapel}</strong></div>
               <span class="badge ${pct>=70?'badge-green':(pct>=35?'badge-yellow':'badge-red')}">${pct}%</span>
             </div>
             <div class="prog-track"><div class="prog-fill ${fillCls}" style="width:${pct}%;"></div></div>

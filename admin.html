@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SAPA GREGED — Panel Admin Sekolah</title>
-  <link rel="stylesheet" href="assets/style.css?v=9.0" />
+  <link rel="stylesheet" href="assets/style.css?v=2.1" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="config.js"></script>
-  <script src="assets/app-core.js?v=9.0"></script>
+  <script src="assets/app-core.js?v=2.1"></script>
 </head>
 <body>
   <header class="topbar no-print">
@@ -17,7 +17,7 @@
       <img id="admLogo" class="brand-logo hidden" alt="Logo" />
       <div style="min-width:0;">
         <div id="admSekolah" style="font-weight:800;font-size:15px;">SAPA GREGED — Admin Sekolah</div>
-        <div id="admUser" style="font-size:11.5px;color:#d1fae5;">Identitas, Siswa, Akun Guru, Pengumuman &amp; Arsip</div>
+        <div id="admUser" style="font-size:11.5px;color:#fef08a;">Identitas, Siswa, Akun Guru, Pengumuman &amp; Arsip</div>
       </div>
     </div>
     <div class="flex" style="gap:6px;">
@@ -179,7 +179,8 @@
             <div class="form-group"><label>Peran Jabatan *</label>
               <select id="ngPeran" class="input" onchange="onNgPeranChange()"><option value="Guru Kelas">Wali Kelas (MTs/SMP)</option><option value="Guru Mapel">Guru Mapel</option><option value="Kepala Sekolah">Kepala Sekolah</option></select>
             </div>
-            <div id="wrapNgKelas" class="form-group"><label>Kelas Ampu</label><input id="ngKelas" class="input" value="7A" placeholder="Contoh: 7A atau 7,8,9" /></div>
+            <div id="wrapNgKelas" class="form-group"><label>Kelas Mengajar (Mapel)</label><input id="ngKelas" class="input" value="7A" placeholder="Contoh: 7A, 7B, 7C" /></div>
+            <div id="wrapNgWali" class="form-group"><label>Rangkap Wali Kelas (Opsional)</label><input id="ngWaliRombel" class="input" placeholder="Kosongkan jika bukan wali, mis: 7A" /></div>
             <div id="wrapNgMapel" class="form-group hidden" style="grid-column:1/-1;">
               <label>Mapel Ampu — Khusus Guru Mapel (Bisa pilih 2 mapel atau lebih)</label>
               <div id="admMultiMapelChecks" class="chip-check-grid" style="margin-bottom:8px;"></div>
@@ -198,7 +199,7 @@
           <div class="card-header"><div class="card-title">Daftar Akun Guru &amp; Kepala Sekolah</div></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nama</th><th>Email</th><th>Role / Peran</th><th>Kelas Ampu</th><th>Mapel Ampu</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>Nama</th><th>Email</th><th>Role / Peran</th><th>Kelas Mengajar</th><th>Mapel Ampu</th><th>Wali Kelas</th><th>Status</th><th>Aksi</th></tr></thead>
               <tbody id="tbAdmGuru"></tbody>
             </table>
           </div>
@@ -264,7 +265,7 @@
             <div class="form-group" style="grid-column:1/-1;">
               <div class="flex-between" style="margin-bottom:6px;">
                 <label style="margin:0;">Pilih Kelas yang Dimatikan Absennya:</label>
-                <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#047857;cursor:pointer;">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#18181b;cursor:pointer;">
                   <input type="checkbox" id="chkLibSemuaKelas" checked onchange="toggleLibSemuaKelas(this)" /> Semua Kelas (Default)
                 </label>
               </div>
@@ -360,7 +361,7 @@
 
       <!-- 6. PENGATURAN AKUN ADMIN -->
       <section id="adm-pengaturan" class="tab-panel hidden">
-        <div class="card" style="max-width:580px;border-left:5px solid #047857;">
+        <div class="card" style="max-width:580px;border-left:5px solid #18181b;">
           <div class="card-header"><div class="card-title">Pengaturan Akun Admin Sekolah (Email &amp; Password)</div></div>
           <div class="alert-box" style="margin-bottom:14px;">
             Email login saat ini: <strong id="admEmailNow">-</strong>
@@ -390,7 +391,7 @@
   <div id="modalResetAkunAdm" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:480px;">
       <div class="flex-between" style="margin-bottom:12px;">
-        <h3 style="color:#064e3b;">Edit Email &amp; Reset Password</h3>
+        <h3 style="color:#09090b;">Edit Email &amp; Reset Password</h3>
         <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalResetAkunAdm').classList.add('hidden')">Tutup</button>
       </div>
       <div class="alert-box" style="margin-bottom:12px;">
@@ -421,7 +422,7 @@
   <div id="modalSiswa" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="flex-between" style="margin-bottom:14px;">
-        <h3 style="color:#064e3b;">Biodata Siswa (Admin Sekolah)</h3>
+        <h3 style="color:#09090b;">Biodata Siswa (Admin Sekolah)</h3>
         <button class="btn btn-outline btn-sm" onclick="document.getElementById('modalSiswa').classList.add('hidden')">Tutup</button>
       </div>
       <form id="formSiswa" class="grid-3">
@@ -633,7 +634,7 @@
         const kelasVal = roleVal === "kepsek" ? "" : document.getElementById("ngKelas").value.trim();
         const mapelVal = (roleVal === "kepsek" || peranVal !== "Guru Mapel") ? "" : document.getElementById("ngMapel").value.trim();
         const tempSb = window.createTempAuthClient();
-        const { error } = await tempSb.auth.signUp({ email: document.getElementById("ngEmail").value.trim(), password: document.getElementById("ngPass").value, options: { data: { sekolah_id: ADM.sekolah.id, nama_lengkap: document.getElementById("ngNama").value.trim(), nip: document.getElementById("ngNip").value.trim(), role: roleVal, peran_guru: peranVal, kelas_pengampu: kelasVal, mapel_pengampu: mapelVal } } });
+        const { error } = await tempSb.auth.signUp({ email: document.getElementById("ngEmail").value.trim(), password: document.getElementById("ngPass").value, options: { data: { sekolah_id: ADM.sekolah.id, nama_lengkap: document.getElementById("ngNama").value.trim(), nip: document.getElementById("ngNip").value.trim(), role: roleVal, peran_guru: peranVal, kelas_pengampu: kelasVal, mapel_pengampu: mapelVal, wali_kelas_rombel: (roleVal === "kepsek" ? "" : (document.getElementById("ngWaliRombel")?.value.trim().toUpperCase() || "")) } } });
         if (error) throw error;
         alert("Akun berhasil dibuat!"); e.target.reset(); onNgRoleChange(); setTimeout(loadAdminGuru, 700);
       } catch (err) { alert(err.message); } finally { btn.disabled = false; btn.textContent = "Buat Akun"; }
@@ -697,13 +698,14 @@
         <tr><td><strong>${g.nama_lengkap}</strong></td><td>${g.email}</td><td>${peranCell}</td>
         <td>${g.role === 'kepsek' ? '<span class="badge badge-yellow">Semua Kelas (Dashboard)</span>' : `<input class="input" style="width:90px;min-height:36px;padding:4px;" value="${g.kelas_pengampu || ''}" onchange="updateAkunGuru('${g.id}', {kelas_pengampu: this.value.trim()})" />`}</td>
         <td>${g.role === 'kepsek' ? '-' : `<input class="input" style="width:130px;min-height:36px;padding:4px;" placeholder="${g.peran_guru==='Guru Mapel'?'Isi mapel...':'Wali Kelas'}" value="${g.mapel_pengampu || ''}" onchange="updateAkunGuru('${g.id}', {mapel_pengampu: this.value.trim()})" />`}</td>
+        <td>${g.role === 'kepsek' ? '-' : `<input class="input" style="width:76px;min-height:36px;padding:4px;text-transform:uppercase;" placeholder="-" value="${g.wali_kelas_rombel || ''}" onchange="updateAkunGuru('${g.id}', {wali_kelas_rombel: this.value.trim().toUpperCase()})" />`}</td>
         <td><span class="badge ${g.status==='Aktif'?'badge-green':'badge-red'}">${g.status}</span></td>
         <td style="white-space:nowrap;">
           <button class="btn btn-yellow btn-sm" onclick="bukaModalResetAdm('${g.id}','${safeNama}','${safeEmail}')">Email &amp; Reset</button>
           <button class="btn btn-outline btn-sm" onclick="toggleStatusGuru('${g.id}','${g.status}')">${g.status==='Aktif'?'Nonaktif':'Aktifkan'}</button>
           <button class="btn btn-danger btn-sm" onclick="hapusAkunGuru('${g.id}','${safeNama}')">Hapus</button>
         </td></tr>`;
-      }).join("") || `<tr><td colspan="7" style="text-align:center;">Belum ada akun pendidik.</td></tr>`;
+      }).join("") || `<tr><td colspan="8" style="text-align:center;">Belum ada akun pendidik.</td></tr>`;
     }
     async function ubahPeranGuruAdm(id, peranBaru) {
       const payload = { peran_guru: peranBaru };

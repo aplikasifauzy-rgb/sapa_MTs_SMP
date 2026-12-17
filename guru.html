@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SAPA GREGED — Dashboard Pendidik</title>
-  <link rel="stylesheet" href="assets/style.css?v=9.1" />
+  <link rel="stylesheet" href="assets/style.css?v=2.1" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="config.js"></script>
-  <script src="assets/app-core.js?v=9.0"></script>
+  <script src="assets/app-core.js?v=2.1"></script>
 </head>
 <body>
   <header class="topbar no-print">
@@ -17,7 +17,7 @@
       <img id="topLogo" class="brand-logo hidden" alt="Logo" />
       <div style="min-width:0;">
         <div id="topSekolah" style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SAPA GREGED</div>
-        <div id="topUser" style="font-size:11.5px;color:#d1fae5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Memuat profil...</div>
+        <div id="topUser" style="font-size:11.5px;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Memuat profil...</div>
       </div>
     </div>
     <div class="flex" style="gap:6px;align-items:center;flex-shrink:0;">
@@ -51,7 +51,7 @@
     <main class="main-content">
       <!-- PENGUMUMAN BANNER -->
       <div id="guruPengumuman"></div>
-      <div id="infoMapelGuruMapel" class="alert-box hidden" style="border-color:#6ee7b7;background:#ecfdf5;color:#064e3b;"></div>
+      <div id="infoMapelGuruMapel" class="alert-box hidden" style="border-color:#fde047;background:#fefce8;color:#09090b;"></div>
       <div id="guruLockAbsensiBanner" class="lock-banner hidden">
         <strong>Fitur Absensi Dikunci oleh Super Admin:</strong> Input/ubah presensi harian dan scan kartu sedang dinonaktifkan sementara untuk sekolah ini. Anda tetap dapat melihat dan mencetak rekap.
       </div>
@@ -81,7 +81,7 @@
         </div>
 
         <!-- PETA KETERCAPAIAN KURIKULUM REAL-TIME (IDE #4 — v8.0) -->
-        <div class="card" style="border-left:5px solid #047857;">
+        <div class="card" style="border-left:5px solid #18181b;">
           <div class="card-header">
             <div class="card-title">Peta Ketercapaian Kurikulum Real-Time — Kelas <span class="lbl-kelas"></span></div>
             <span class="badge badge-blue">Master Materi &amp; JP vs Jurnal</span>
@@ -112,7 +112,7 @@
       <!-- 3. PRESENSI HARIAN & REKAP -->
       <section id="tab-presensi" class="tab-panel hidden">
         <!-- PANEL SCAN ABSEN NFC LANGSUNG DARI HP GURU / USB READER -->
-        <div class="card" style="border-left:5px solid #facc15;background:linear-gradient(180deg,#ffffff 0%,#ecfdf5 100%);">
+        <div class="card" style="border-left:5px solid #facc15;background:linear-gradient(180deg,#ffffff 0%,#fefce8 100%);">
           <div class="card-header">
             <div class="card-title">Scan Absen Kartu NFC (HP Android / USB Reader)</div>
             <span id="guruNfcBadge" class="badge badge-blue">NFC Siap</span>
@@ -221,7 +221,7 @@
 
       <!-- 5. MASTER MATERI (KELAS | MAPEL | BAB | TOPIK | TP | SUB TOPIK) -->
       <section id="tab-atp" class="tab-panel hidden">
-        <div class="card" style="border-left:5px solid #047857;">
+        <div class="card" style="border-left:5px solid #18181b;">
           <div class="card-header">
             <div class="card-title">Struktur Mata Pelajaran &amp; Minggu Efektif Baku (Sinkron Super Admin — Kelas <span class="lbl-kelas"></span>)</div>
             <span id="badgeMingguEfektifGuru" class="badge badge-yellow">Smt 1: 18 Mgg | Smt 2: 18 Mgg</span>
@@ -240,15 +240,15 @@
           </div>
           <div class="mode-grid">
             <button type="button" id="cardModeDefault" class="mode-card" onclick="pilihModeKurikulum('default')">
-              <strong style="color:#064e3b;font-size:14.5px;">1. Mode Default (Super Admin)</strong>
+              <strong style="color:#09090b;font-size:14.5px;">1. Mode Default (Super Admin)</strong>
               <p style="font-size:12.5px;color:#64748b;margin-top:4px;">Langsung memakai bank standar dari Super Admin. Praktis dan tidak dapat diubah.</p>
             </button>
             <button type="button" id="cardModeHibrid" class="mode-card" onclick="pilihModeKurikulum('hibrid')">
-              <strong style="color:#064e3b;font-size:14.5px;">2. Mode Hibrid (Modifikasi)</strong>
+              <strong style="color:#09090b;font-size:14.5px;">2. Mode Hibrid (Modifikasi)</strong>
               <p style="font-size:12.5px;color:#64748b;margin-top:4px;">Hanya menyalin materi <strong>khusus kelas &amp; mapel ampu Anda</strong> ke ruang pribadi agar hemat database dan bebas dimodifikasi.</p>
             </button>
             <button type="button" id="cardModeMandiri" class="mode-card" onclick="pilihModeKurikulum('mandiri')">
-              <strong style="color:#064e3b;font-size:14.5px;">3. Mode Sendiri (Mandiri)</strong>
+              <strong style="color:#09090b;font-size:14.5px;">3. Mode Sendiri (Mandiri)</strong>
               <p style="font-size:12.5px;color:#64748b;margin-top:4px;">Menyusun penuh dari awal secara manual atau lewat unggah file Excel (.xlsx) milik sendiri.</p>
             </button>
           </div>
@@ -288,7 +288,7 @@
             <div class="card-title">Daftar Master Materi Aktif (<span id="guruAtpCountLbl">0</span>)</div>
             <button type="button" class="btn btn-outline btn-sm" onclick="resetFilterAtpGuru()">Reset Filter</button>
           </div>
-          <div class="grid-3" style="margin-bottom:12px;background:#ecfdf5;padding:12px;border-radius:10px;">
+          <div class="grid-3" style="margin-bottom:12px;background:#fefce8;padding:12px;border-radius:10px;">
             <div class="form-group" style="margin:0;">
               <label>Filter Kelas</label>
               <select id="gAtpFltKelas" class="input" onchange="onGuruAtpKelasFilterChange()">
@@ -352,7 +352,7 @@
             </div>
           </div>
           <!-- FILTER CATATAN SISWA & BK -->
-          <div class="grid-4" style="margin-bottom:14px;background:#ecfdf5;padding:12px;border-radius:10px;">
+          <div class="grid-4" style="margin-bottom:14px;background:#fefce8;padding:12px;border-radius:10px;">
             <div class="form-group" style="margin:0;"><label>Filter Siswa</label><select id="fltBkSiswa" class="input" onchange="renderBkTable()"><option value="">Semua Siswa</option></select></div>
             <div class="form-group" style="margin:0;"><label>Filter Kategori</label><select id="fltBkKat" class="input" onchange="renderBkTable()"><option value="">Semua</option><option value="POSITIF">POSITIF</option><option value="NEGATIF">NEGATIF</option><option value="UMUM">UMUM</option></select></div>
             <div class="form-group" style="margin:0;"><label>Filter Bidang BK</label><select id="fltBkBidang" class="input" onchange="renderBkTable()"><option value="">Semua</option><option>Pribadi</option><option>Sosial</option><option>Belajar</option><option>Karier / Bakat</option><option>Umum / Catatan Lain</option></select></div>
@@ -368,7 +368,7 @@
           <!-- HASIL LAPORAN & TINDAK LANJUT AI -->
           <div id="wrapHasilBkAi" class="hidden" style="margin-top:16px;border-top:2px solid #facc15;padding-top:14px;">
             <div class="flex-between" style="margin-bottom:8px;">
-              <strong style="color:#064e3b;">Hasil Laporan &amp; Rencana Tindak Lanjut BK (AI)</strong>
+              <strong style="color:#09090b;">Hasil Laporan &amp; Rencana Tindak Lanjut BK (AI)</strong>
               <div class="flex" style="gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="downloadBkAiDoc()">Download Word (.doc)</button>
                 <button class="btn btn-yellow btn-sm" onclick="cetakBkAi()">Cetak (F4)</button>
@@ -392,7 +392,7 @@
               <button class="btn btn-outline btn-sm" onclick="simpanLegerKeDrive()">Arsip PDF ke Drive</button>
             </div>
           </div>
-          <div class="grid-4" style="margin-bottom:12px;background:#ecfdf5;padding:12px;border-radius:10px;">
+          <div class="grid-4" style="margin-bottom:12px;background:#fefce8;padding:12px;border-radius:10px;">
             <div class="form-group" style="margin:0;"><label>KKM</label><input type="number" id="cfgKkm" class="input" value="75" oninput="applyFilterCapaianNilaiGuru()" /></div>
             <div class="form-group" style="margin:0;"><label>Bobot UH (%)</label><input type="number" id="cfgUh" class="input" value="50" /></div>
             <div class="form-group" style="margin:0;"><label>Bobot UTS (%)</label><input type="number" id="cfgUts" class="input" value="25" /></div>
@@ -497,7 +497,7 @@
           </div>
 
           <!-- FIELD DINAMIS SESUAI JENIS ADMINISTRASI YANG DIPILIH -->
-          <div id="dynamicAiFields" style="background:#ecfdf5;padding:14px;border-radius:12px;margin-bottom:14px;"></div>
+          <div id="dynamicAiFields" style="background:#fefce8;padding:14px;border-radius:12px;margin-bottom:14px;"></div>
 
           <div class="flex" style="gap:10px;flex-wrap:wrap;">
             <button id="btnGenerateAi" class="btn btn-blue" onclick="generatePerangkatAi()">Generate Administrasi (AI)</button>
@@ -520,133 +520,239 @@
           </div>
         </div>
       </section>
-      <!-- 8B. CBT OFFLINE, GENERATOR SOAL AI (ARAB & UMUM) & BANK SOAL LINTAS TAHUN -->
+      <!-- 8B. CBT OFFLINE v2.0 (4 SUB-TAB TERORGANISIR: BANK SOAL, EDITOR+GAMBAR+ARAB, SESI UJIAN, MONITORING+RESET INDIVIDU) -->
       <section id="tab-cbt" class="tab-panel hidden">
-        <div class="card" style="border-left:5px solid #047857;">
-          <div class="card-header">
-            <div class="card-title">Generator &amp; Editor Soal CBT (Mendukung Teks Arab &amp; Bank Soal)</div>
-            <div class="flex" style="gap:8px;flex-wrap:wrap;">
-              <a href="cbt.html" target="_blank" class="btn btn-outline btn-sm">Pratinjau Portal CBT Siswa</a>
-              <button type="button" class="btn btn-yellow btn-sm" onclick="resetFormCbt()">+ Paket Baru</button>
+        <div class="cbt-subtabs">
+          <button type="button" id="cbtSubBtnBank" class="cbt-subtab-btn active" onclick="switchCbtSub('bank')">1. Bank Soal Permanen</button>
+          <button type="button" id="cbtSubBtnEditor" class="cbt-subtab-btn" onclick="switchCbtSub('editor')">2. Editor &amp; Generator AI (<span id="cbtSubCount">0</span>)</button>
+          <button type="button" id="cbtSubBtnSesi" class="cbt-subtab-btn" onclick="switchCbtSub('sesi')">3. Jadwal &amp; Sesi Ujian</button>
+          <button type="button" id="cbtSubBtnHasil" class="cbt-subtab-btn" onclick="switchCbtSub('hasil')">4. Monitoring &amp; Reset Individu</button>
+        </div>
+
+        <!-- SUB-TAB 1: BANK SOAL PERMANEN (LINTAS TAHUN AJARAN) -->
+        <div id="cbtSub-bank" class="cbt-subpanel">
+          <div class="card" style="border-left:5px solid #facc15;">
+            <div class="card-header">
+              <div class="card-title">Gudang Bank Soal Permanen (Lintas Tahun Ajaran)</div>
+              <div class="flex" style="gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-yellow btn-sm" onclick="resetFormCbt();switchCbtSub('editor');">+ Buat Paket Soal Baru</button>
+                <label class="btn btn-outline btn-sm" style="margin:0;">Impor JSON<input type="file" accept=".json" class="hidden" onchange="imporBankSoalJson(this)" /></label>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadBankSoalCbt()">Refresh</button>
+              </div>
             </div>
+            <div class="grid-3" style="margin-bottom:12px;">
+              <input id="bankCari" class="input" placeholder="Cari judul / mapel..." oninput="renderBankSoalCbt()" />
+              <select id="bankFltKategori" class="input" onchange="renderBankSoalCbt()">
+                <option value="">Semua Kategori</option>
+                <option value="UH">Ulangan Harian (UH)</option>
+                <option value="PTS">PTS / STS</option>
+                <option value="PAS/PAT">PAS / SAS / PAT</option>
+                <option value="Try Out">Try Out</option>
+                <option value="Latihan">Latihan</option>
+              </select>
+              <select id="bankFltKelas" class="input" onchange="renderBankSoalCbt()">
+                <option value="">Semua Tingkat</option>
+                <option value="7">Kelas 7</option>
+                <option value="8">Kelas 8</option>
+                <option value="9">Kelas 9</option>
+              </select>
+            </div>
+            <div id="cbtBankSoalList"></div>
           </div>
+        </div>
 
-          <div class="grid-3">
-            <div class="form-group"><label>Judul Ujian / Nama Paket *</label><input id="cbtJudul" class="input" placeholder="Contoh: PTS Ganjil Al-Qur'an Hadis Kelas 7" /></div>
-            <div class="form-group"><label>Kode Ujian (Untuk Siswa) *</label><input id="cbtKode" class="input" placeholder="QH7-PTS26" style="text-transform:uppercase;font-weight:700;" /></div>
-            <div class="form-group"><label>Mata Pelajaran *</label><input id="cbtMapel" class="input" placeholder="Al-Qur'an Hadis / Bahasa Arab / Matematika" /></div>
-            <div class="form-group"><label>Kelas Target *</label><input id="cbtKelas" class="input" value="7A" /></div>
-            <div class="form-group"><label>Durasi Ujian (Menit)</label><input id="cbtDurasi" type="number" class="input" value="60" min="5" max="300" /></div>
-            <div class="form-group"><label>PIN Pengawas (Keluar Paksa APK)</label><input id="cbtPin" class="input" value="123456" /></div>
-          </div>
+        <!-- SUB-TAB 2: EDITOR & GENERATOR SOAL AI (GAMBAR, ARAB RTL, PG/BS/PGK, BOBOT, ANULIR) -->
+        <div id="cbtSub-editor" class="cbt-subpanel hidden">
+          <div class="card" style="border-left:5px solid #18181b;">
+            <div class="card-header">
+              <div class="card-title">Editor &amp; Generator Soal CBT (Gambar Offline, Teks Arab, Bobot &amp; Anulir)</div>
+              <div class="flex" style="gap:8px;flex-wrap:wrap;">
+                <a href="cbt.html" target="_blank" class="btn btn-outline btn-sm">Pratinjau Portal Siswa</a>
+                <button type="button" class="btn btn-yellow btn-sm" onclick="resetFormCbt()">+ Reset Editor</button>
+              </div>
+            </div>
 
-          <div class="flex" style="gap:16px;flex-wrap:wrap;margin-bottom:14px;">
-            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#064e3b;cursor:pointer;">
-              <input type="checkbox" id="cbtModeArab" style="width:auto;min-height:auto;" onchange="renderSoalCbtEditor()" /> Mode Teks Arab (RTL &amp; Font Arab)
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
-              <input type="checkbox" id="cbtAcakSoal" checked style="width:auto;min-height:auto;" /> Acak Urutan Soal
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
-              <input type="checkbox" id="cbtTampilNilai" checked style="width:auto;min-height:auto;" /> Tampilkan Skor Setelah Kirim
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
-              <input type="checkbox" id="cbtBagikanBank" style="width:auto;min-height:auto;" /> Bagikan ke Bank Soal Sekolah
-            </label>
-          </div>
-
-          <!-- GENERATOR SOAL AI (MENDUKUNG BAHASA INDONESIA, ARAB BERHARAKAT, CAMPURAN) -->
-          <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:14px;margin-bottom:14px;">
-            <div style="font-weight:800;color:#064e3b;margin-bottom:8px;font-size:13.5px;">Generator Soal Otomatis dengan AI (Gemini — Otomatis Menambah ke Editor)</div>
-            <div class="grid-4">
-              <div class="form-group" style="margin:0;"><label>Topik / Surah / Bab Materi</label><input id="cbtAiTopik" class="input" placeholder="Contoh: Tajwid Mad Thabi'i / Isim & Fi'il / Aljabar" /></div>
-              <div class="form-group" style="margin:0;"><label>Bahasa &amp; Format Soal</label>
-                <select id="cbtAiBahasa" class="input">
-                  <option value="indonesia">Bahasa Indonesia (Umum)</option>
-                  <option value="campuran_arab">Campuran (Indonesia + Ayat/Hadis Arab Berharakat)</option>
-                  <option value="arab_penuh">Bahasa Arab Penuh Berharakat Lengkap (RTL)</option>
+            <div class="grid-3">
+              <div class="form-group"><label>Nama Paket / Judul Ujian *</label><input id="cbtJudul" class="input" placeholder="PTS Ganjil Matematika / Al-Qur'an Hadis" /></div>
+              <div class="form-group"><label>Mata Pelajaran *</label><input id="cbtMapel" class="input" placeholder="Matematika / Al-Qur'an Hadis / IPA" /></div>
+              <div class="form-group"><label>Kategori Ujian</label>
+                <select id="cbtKategori" class="input">
+                  <option value="UH">UH (Ulangan Harian)</option>
+                  <option value="PTS">PTS / STS</option>
+                  <option value="PAS/PAT">PAS / SAS / PAT</option>
+                  <option value="Try Out">Try Out</option>
+                  <option value="Latihan">Latihan</option>
                 </select>
               </div>
-              <div class="form-group" style="margin:0;"><label>Jumlah &amp; Level Soal</label>
+              <div class="form-group"><label>Kode Pengerjaan (Token dari Guru) *</label><input id="cbtKode" class="input" placeholder="MTK7-PTS26" style="text-transform:uppercase;font-weight:800;" /></div>
+              <div class="form-group"><label>Kelas / Rombel Target (bisa multi)</label><input id="cbtKelas" class="input" value="7A" placeholder="Contoh: 7A, 7B, 7C" /></div>
+              <div class="form-group"><label>Durasi (Menit) &amp; PIN Pengawas</label>
                 <div class="flex" style="gap:6px;">
-                  <input id="cbtAiJumlah" type="number" class="input" value="10" min="1" max="40" style="width:72px;" />
-                  <select id="cbtAiLevel" class="input" style="flex:1;">
-                    <option value="Campuran (30% LOTS, 50% MOTS, 20% HOTS)">LOTS–HOTS</option>
-                    <option value="Mudah (C1-C2 Pemahaman Dasar)">Mudah (C1–C2)</option>
-                    <option value="HOTS (C4-C6 Penalaran & Analisis)">HOTS (C4–C6)</option>
-                  </select>
+                  <input id="cbtDurasi" type="number" class="input" value="60" min="5" max="300" style="width:90px;" />
+                  <input id="cbtPin" class="input" value="123456" placeholder="PIN" style="flex:1;" />
                 </div>
               </div>
-              <div class="form-group" style="margin:0;display:flex;align-items:flex-end;">
-                <button type="button" id="btnGenCbtAi" class="btn btn-blue" style="width:100%;" onclick="generateSoalCbtAi()">+ Generate Soal AI</button>
+            </div>
+
+            <div class="flex" style="gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="cbtModeArab" style="width:auto;min-height:auto;" onchange="renderSoalCbtEditor()" /> Mode Teks Arab (RTL)
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="cbtAcakSoal" checked style="width:auto;min-height:auto;" /> Acak Urutan Soal
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="cbtAcakOpsi" style="width:auto;min-height:auto;" /> Acak Opsi (A–D)
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="cbtTampilNilai" checked style="width:auto;min-height:auto;" /> Tampilkan Skor Siswa
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="cbtBagikanBank" style="width:auto;min-height:auto;" /> Bagikan ke Bank Sekolah
+              </label>
+            </div>
+
+            <!-- GENERATOR AI -->
+            <div style="background:#fefce8;border:1.5px solid #facc15;border-radius:12px;padding:14px;margin-bottom:12px;">
+              <div style="font-weight:800;color:#09090b;margin-bottom:8px;font-size:13.5px;">Generator Soal AI (Gemini — Menambah Langsung ke Editor)</div>
+              <div class="grid-4">
+                <div class="form-group" style="margin:0;"><label>Topik / Bab / Surah</label><input id="cbtAiTopik" class="input" placeholder="Aljabar / Mad Thabi'i / Sel" /></div>
+                <div class="form-group" style="margin:0;"><label>Tipe Soal</label>
+                  <select id="cbtAiTipe" class="input">
+                    <option value="pg">Pilihan Ganda (A–D)</option>
+                    <option value="bs">Benar / Salah (B/S)</option>
+                    <option value="pgk">PG Kompleks (Multi Jawaban)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;"><label>Bahasa &amp; Jumlah</label>
+                  <div class="flex" style="gap:6px;">
+                    <select id="cbtAiBahasa" class="input" style="flex:1;">
+                      <option value="indonesia">Indonesia</option>
+                      <option value="campuran_arab">Indo + Arab</option>
+                      <option value="arab_penuh">Arab Penuh RTL</option>
+                    </select>
+                    <input id="cbtAiJumlah" type="number" class="input" value="5" min="1" max="40" style="width:66px;" />
+                  </div>
+                </div>
+                <div class="form-group" style="margin:0;display:flex;align-items:flex-end;">
+                  <button type="button" id="btnGenCbtAi" class="btn btn-blue" style="width:100%;" onclick="generateSoalCbtAi()">+ Generate AI</button>
+                </div>
+              </div>
+              <input type="hidden" id="cbtAiLevel" value="Campuran (LOTS, MOTS, HOTS)" />
+            </div>
+
+            <!-- TOOLBAR HARAKAT ARAB -->
+            <div class="harakat-toolbar">
+              <span style="font-size:12px;font-weight:700;color:#92400e;margin-right:4px;">Sisip Harakat/Arab:</span>
+              <button type="button" class="harakat-btn" onclick="sisipArab('َ')">ـَ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ِ')">ـِ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ُ')">ـُ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ْ')">ـْ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ّ')">ـّ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ً')">ـً</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ٍ')">ـٍ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ٌ')">ـٌ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('﴿  ﴾')">﴿ ﴾</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('ﷺ')">ﷺ</button>
+              <button type="button" class="harakat-btn" onclick="sisipArab('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')">بسملة</button>
+            </div>
+
+            <!-- KALKULATOR BOBOT POIN & TOMBOL AKSI -->
+            <div class="cbt-weight-bar">
+              <div>Total Soal: <span id="cbtCountSoal">0</span> | Total Bobot Poin: <span id="cbtTotalBobot">0</span> (Otomatis dikonversi ke Skala 100)</div>
+              <div class="flex" style="gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-yellow btn-sm" onclick="tambahSoalManualCbt('pg')">+ PG</button>
+                <button type="button" class="btn btn-yellow btn-sm" onclick="tambahSoalManualCbt('bs')">+ B/S</button>
+                <button type="button" class="btn btn-yellow btn-sm" onclick="tambahSoalManualCbt('pgk')">+ PG Kompleks</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="kosongkanEditorCbt()">Bersihkan</button>
               </div>
             </div>
-            <div style="font-size:12px;color:#065f46;margin-top:8px;">
-              Tips: Soal hasil AI langsung masuk ke daftar editor di bawah. Anda bebas <strong>mengedit teks/harakat, menambah soal lagi (manual/AI), mengurangi/menghapus, atau mengatur urutan</strong> sebelum disimpan.
+
+            <div id="cbtSoalEditorList"></div>
+
+            <div class="flex" style="gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:2px solid #facc15;">
+              <button type="button" id="btnSimpanBankSoal" class="btn btn-outline" style="flex:1;" onclick="simpanKeBankSoalCbt()">Simpan ke Bank Soal (Arsip Lintas Tahun)</button>
+              <button type="button" class="btn btn-outline" onclick="cetakSoalCbtPdf(false)">Cetak Soal (PDF)</button>
+              <button type="button" class="btn btn-outline" onclick="cetakSoalCbtPdf(true)">Cetak Soal + Kunci</button>
+              <button type="button" id="btnSimpanPaketCbt" class="btn btn-yellow" style="flex:1;" onclick="simpanPaketCbt()">Simpan &amp; Terbitkan Sesi Ujian CBT</button>
             </div>
           </div>
-
-          <!-- BANTUAN SISIP HARAKAT & SIMBOL ARAB -->
-          <div class="harakat-toolbar">
-            <span style="font-size:12px;font-weight:700;color:#92400e;margin-right:4px;">Sisip Simbol / Harakat Arab (klik di kolom teks dulu):</span>
-            <button type="button" class="harakat-btn" title="Fathah" onclick="sisipArab('َ')">ـَ</button>
-            <button type="button" class="harakat-btn" title="Kasrah" onclick="sisipArab('ِ')">ـِ</button>
-            <button type="button" class="harakat-btn" title="Dhammah" onclick="sisipArab('ُ')">ـُ</button>
-            <button type="button" class="harakat-btn" title="Sukun" onclick="sisipArab('ْ')">ـْ</button>
-            <button type="button" class="harakat-btn" title="Syaddah" onclick="sisipArab('ّ')">ـّ</button>
-            <button type="button" class="harakat-btn" title="Fathatain" onclick="sisipArab('ً')">ـً</button>
-            <button type="button" class="harakat-btn" title="Kasratain" onclick="sisipArab('ٍ')">ـٍ</button>
-            <button type="button" class="harakat-btn" title="Dhammatain" onclick="sisipArab('ٌ')">ـٌ</button>
-            <button type="button" class="harakat-btn" title="Kurung Ayat" onclick="sisipArab('﴿  ﴾')">﴿ ﴾</button>
-            <button type="button" class="harakat-btn" title="Shalawat" onclick="sisipArab('ﷺ')">ﷺ</button>
-            <button type="button" class="harakat-btn" title="Basmalah" onclick="sisipArab('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')">بسملة</button>
-          </div>
-
-          <div class="flex-between" style="margin-bottom:10px;">
-            <strong style="color:#064e3b;">Editor Butir Soal (<span id="cbtCountSoal">0</span> Soal)</strong>
-            <div class="flex" style="gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="tambahSoalManualCbt()">+ Tambah Manual</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="kosongkanEditorCbt()">Bersihkan Daftar</button>
-              <button type="button" id="btnSimpanBankSoal" class="btn btn-success btn-sm" onclick="simpanKeBankSoalCbt()">Simpan ke Bank Soal (Arsip Lintas Tahun)</button>
-              <button type="button" id="btnSimpanPaketCbt" class="btn btn-yellow btn-sm" onclick="simpanPaketCbt()">Simpan &amp; Aktifkan Ujian CBT</button>
-            </div>
-          </div>
-          <div id="cbtSoalEditorList"></div>
         </div>
 
-        <!-- BANK SOAL PERMANEN (DAPAT DIPAKAI ULANG DI TAHUN AJARAN BERIKUTNYA) -->
-        <div class="card" style="border-left:5px solid #f59e0b;">
-          <div class="card-header">
-            <div class="card-title">Bank Soal Tersimpan (Permanen Lintas Tahun Ajaran)</div>
-            <div class="flex" style="gap:8px;flex-wrap:wrap;">
-              <input id="bankCari" class="input" style="width:190px;min-height:36px;padding:4px 10px;" placeholder="Cari paket / mapel / kelas..." oninput="renderBankSoalCbt()" />
-              <label class="btn btn-outline btn-sm" style="margin:0;">Impor JSON<input type="file" accept=".json" class="hidden" onchange="imporBankSoalJson(this)" /></label>
-              <button type="button" class="btn btn-outline btn-sm" onclick="loadBankSoalCbt()">Refresh</button>
+        <!-- SUB-TAB 3: JADWAL & SESI UJIAN + RE-GRADE -->
+        <div id="cbtSub-sesi" class="cbt-subpanel hidden">
+          <div class="card" style="border-left:5px solid #18181b;">
+            <div class="card-header">
+              <div class="card-title">Daftar Sesi Ujian CBT (Revisi Kunci &amp; Hitung Ulang Skor / Re-grade)</div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadCbtPaketGuru()">Refresh</button>
             </div>
+            <p style="font-size:12.5px;color:#475569;margin-bottom:12px;">
+              Jika ada ralat kunci jawaban, bobot poin, atau soal dianulir (bonus) di tengah jalan/setelah ujian, klik <strong>Edit Soal</strong> &rarr; simpan perubahan &rarr; lalu klik <strong>Hitung Ulang (Re-grade)</strong> agar nilai seluruh siswa otomatis terkoreksi.
+            </p>
+            <div id="cbtDaftarPaket"></div>
           </div>
-          <p style="font-size:12.5px;color:#475569;margin-bottom:12px;">
-            Paket soal yang disimpan di sini <strong>tidak ikut terhapus</strong> saat reset Tahun Ajaran baru. Klik <strong>Gunakan Ulang</strong> untuk memuat ke editor, mengedit/menambah/mengurangi soal, lalu mengaktifkannya lagi untuk kelas/tahun ajaran berikutnya.
-          </p>
-          <div id="cbtBankSoalList"></div>
         </div>
 
-        <!-- DAFTAR UJIAN AKTIF & PANTAU HASIL SISWA -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Daftar Ujian CBT Aktif &amp; Rekap Nilai Siswa Offline</div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="loadCbtPaketGuru()">Refresh</button>
-          </div>
-          <div id="cbtDaftarPaket"></div>
-          <div id="cbtHasilWrap" class="hidden" style="margin-top:16px;border-top:2px solid #f59e0b;padding-top:14px;">
-            <div class="flex-between" style="margin-bottom:8px;">
-              <h4 id="cbtHasilTitle" style="color:#064e3b;"></h4>
-              <button type="button" class="btn btn-blue btn-sm" onclick="exportHasilCbtXlsx()">Download Hasil (.xlsx)</button>
+        <!-- SUB-TAB 4: MONITORING, HASIL, EDIT INDIVIDU, RESET UJIAN ULANG & KIRIM KE LEGER -->
+        <div id="cbtSub-hasil" class="cbt-subpanel hidden">
+          <div class="card" style="border-left:5px solid #facc15;">
+            <div class="card-header">
+              <div class="card-title" id="cbtHasilTitle">Monitoring &amp; Hasil Ujian CBT</div>
+              <div class="flex" style="gap:6px;flex-wrap:wrap;">
+                <select id="cbtPilihPaketHasil" class="input" style="width:220px;min-height:36px;padding:4px 8px;" onchange="onPilihPaketHasilChange()"></select>
+                <button type="button" class="btn btn-blue btn-sm" onclick="exportHasilCbtXlsx()">Unduh Excel</button>
+              </div>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>No</th><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th>Skor</th><th>Benar / Total</th><th>Validasi Offline</th><th>Pelanggaran</th><th>Waktu Kirim</th></tr></thead>
-                <tbody id="cbtHasilTbody"></tbody>
-              </table>
+
+            <!-- KIRIM KE LEGER RAPORT SAPA -->
+            <div id="cbtPushLegerBar" class="hidden" style="background:#fefce8;border:1.5px solid #facc15;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+              <div class="flex-between">
+                <strong style="font-size:13px;color:#09090b;">Integrasi ke Leger Nilai Raport SAPA:</strong>
+                <div class="flex" style="gap:6px;flex-wrap:wrap;">
+                  <select id="cbtTargetKolomLeger" class="input" style="width:155px;min-height:34px;padding:4px 8px;">
+                    <option value="uh_1">UH 1</option><option value="uh_2">UH 2</option><option value="uh_3">UH 3</option>
+                    <option value="uh_4">UH 4</option><option value="uh_5">UH 5</option><option value="uts_1">UTS 1</option>
+                    <option value="uas_1">UAS 1</option><option value="uh_6">UH 6</option><option value="uh_7">UH 7</option><option value="uh_8">UH 8</option><option value="uh_9">UH 9</option><option value="uh_10">UH 10</option>
+                    <option value="uts_2">UTS 2</option><option value="uas_2">UAS 2</option>
+                  </select>
+                  <button type="button" class="btn btn-yellow btn-sm" onclick="kirimHasilCbtKeLeger()">Kirim Nilai ke Leger</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="cbtHasilWrap">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>No</th><th>NISN</th><th>Nama Siswa</th><th>Kelas</th><th>Skor</th>
+                      <th>Benar/Total</th><th>Status Offline</th><th>Pelanggaran</th><th>Aksi Individu</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cbtHasilTbody">
+                    <tr><td colspan="9" style="text-align:center;color:#64748b;">Pilih sesi ujian di atas untuk melihat hasil &amp; mengelola ujian ulang individu.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL EDIT INDIVIDU HASIL CBT -->
+        <div id="modalEditIndividuCbt" class="modal-backdrop hidden">
+          <div class="modal-box" style="max-width:480px;">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <h3 style="color:#09090b;">Edit Hasil / Kendala Individu</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalEditIndividuCbt').classList.add('hidden')">Tutup</button>
+            </div>
+            <div id="edIndInfo" class="alert-box" style="margin-bottom:12px;"></div>
+            <input type="hidden" id="edIndId" />
+            <div class="form-group"><label>Skor Akhir (0–100)</label><input id="edIndSkor" type="number" step="0.01" min="0" max="100" class="input" /></div>
+            <div class="form-group"><label>Pelanggaran</label><input id="edIndPel" type="number" min="0" class="input" /></div>
+            <div class="form-group"><label>Catatan Guru (Alasan Revisi / Kendala HP)</label><input id="edIndCat" class="input" placeholder="Contoh: HP sempat restart saat ujian" /></div>
+            <div class="flex" style="gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue" style="flex:1;" onclick="simpanEditIndividuCbt()">Simpan Revisi Nilai</button>
+              <button type="button" class="btn btn-danger" onclick="resetUjianIndividuDariModal()">Reset &amp; Izinkan Ujian Ulang</button>
             </div>
           </div>
         </div>
@@ -698,7 +804,11 @@
                   </select>
                   <small style="color:#64748b;font-size:11.5px;display:block;margin-top:4px;">Peran Guru Kelas / Guru Mapel hanya dapat diubah oleh Admin Sekolah.</small>
                 </div>
-                <div class="form-group"><label>Kelas Pengampu</label><input id="setKelas" name="guru_kelas_x" class="input" autocomplete="off" required /></div>
+                <div class="form-group"><label>Kelas Mengajar (Mapel)</label><input id="setKelas" name="guru_kelas_x" class="input" autocomplete="off" required /></div>
+              </div>
+              <div class="form-group">
+                <label>Rangkap Wali Kelas <span class="badge badge-yellow" style="margin-left:4px;">Diatur Admin</span></label>
+                <input id="setWaliRombel" class="input" readonly style="background:#f1f5f9;color:#334155;" placeholder="Bukan Wali Kelas (kosong)" />
               </div>
               <div class="form-group">
                 <label>Mata Pelajaran Pengampu — Khusus Guru Mapel (Bisa pilih 2 mapel atau lebih)</label>
@@ -717,7 +827,7 @@
             </form>
           </div>
 
-          <div class="card" style="border-left:5px solid #047857;">
+          <div class="card" style="border-left:5px solid #18181b;">
             <div class="card-header"><div class="card-title">Keamanan Akun (Ubah Email &amp; Password)</div></div>
             <div class="alert-box" style="margin-bottom:14px;">
               Email login saat ini: <strong id="guruEmailNow">-</strong>
@@ -748,7 +858,7 @@
   <div id="modalPreviewDoc" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="flex-between" style="margin-bottom:12px;">
-        <h3 id="prevDocTitle" style="color:#064e3b;">Pratinjau Dokumen</h3>
+        <h3 id="prevDocTitle" style="color:#09090b;">Pratinjau Dokumen</h3>
         <div class="flex" style="gap:8px;">
           <button class="btn btn-yellow btn-sm" onclick="cetakPreviewDoc()">Cetak</button>
           <button class="btn btn-outline btn-sm" onclick="document.getElementById('modalPreviewDoc').classList.add('hidden')">Tutup</button>
@@ -772,15 +882,20 @@
 
       document.getElementById("topSekolah").textContent = "SAPA GREGED — " + (STATE.sekolah.nama_sekolah || "Sekolah");
       const ampuLbl = (STATE.profil.peran_guru === "Guru Mapel" && STATE.profil.mapel_pengampu) ? `: ${window.parseMultiMapel(STATE.profil.mapel_pengampu).join(", ")}` : "";
-      document.getElementById("topUser").textContent = `${STATE.profil.nama_lengkap} (${STATE.profil.peran_guru}${ampuLbl})`;
-      document.getElementById("badgePeranGuru").textContent = STATE.profil.peran_guru;
+      const waliRombel = String(STATE.profil.wali_kelas_rombel || "").trim().toUpperCase();
+      const waliLbl = waliRombel ? ` • Wali Kelas ${waliRombel}` : "";
+      document.getElementById("topUser").textContent = `${STATE.profil.nama_lengkap} (${STATE.profil.peran_guru}${ampuLbl}${waliLbl})`;
+      document.getElementById("badgePeranGuru").textContent = STATE.profil.peran_guru + waliLbl;
       if (STATE.sekolah.logo_url) { const img = document.getElementById("topLogo"); img.src = STATE.sekolah.logo_url; img.classList.remove("hidden"); }
       
 
       window.muatPengumumanBanner("guruPengumuman", "pendidik", STATE.sekolah.id);
 
-      const kelasArr = String(STATE.profil.kelas_pengampu || "7").split(/[,;]+/).map(x => x.trim()).filter(Boolean);
-      document.getElementById("globalKelas").innerHTML = kelasArr.map(k => `<option value="${k}">Kelas ${k}</option>`).join("");
+      const rawKelasArr = String(STATE.profil.kelas_pengampu || "7").split(/[,;]+/).map(x => x.trim().toUpperCase()).filter(Boolean);
+      const waliKls = String(STATE.profil.wali_kelas_rombel || "").trim().toUpperCase();
+      if (waliKls && !rawKelasArr.includes(waliKls)) rawKelasArr.unshift(waliKls);
+      const kelasArr = [...new Set(rawKelasArr)];
+      document.getElementById("globalKelas").innerHTML = kelasArr.map(k => `<option value="${k}">Kelas ${k}${k === waliKls ? " ★ Wali Kelas" : ""}</option>`).join("");
       STATE.kelasAktif = kelasArr[0] || "7";
 
       const today = window.todayISO();
@@ -794,6 +909,7 @@
       document.getElementById("setPeran").value = STATE.profil.peran_guru === "Guru Mapel" ? "Guru Mapel" : "Guru Kelas";
       document.getElementById("setKelas").value = STATE.profil.kelas_pengampu || "7";
       document.getElementById("setMapelAmpu").value = STATE.profil.mapel_pengampu || "";
+      if (document.getElementById("setWaliRombel")) document.getElementById("setWaliRombel").value = STATE.profil.wali_kelas_rombel ? ("Wali Kelas " + STATE.profil.wali_kelas_rombel) : "Bukan Wali Kelas";
       // Jangan autofill API Key & kolom keamanan akun — kosongkan selalu
       bersihkanInputSensitifGuru();
       setTimeout(bersihkanInputSensitifGuru, 200);
@@ -960,7 +1076,7 @@
       document.getElementById("jurMapel").innerHTML = optHtml;
       document.getElementById("nilaiMapel").innerHTML = optHtml;
       document.getElementById("aiMapel").innerHTML = optHtml;
-      document.getElementById("presMapel").innerHTML = STATE.profil.peran_guru === "Guru Mapel" ? optHtml : `<option value="Tematik">Tematik (Harian)</option>` + optHtml;
+      const isWaliHere = String(STATE.profil.wali_kelas_rombel || "").trim().toUpperCase() === String(STATE.kelasAktif || "").trim().toUpperCase(); document.getElementById("presMapel").innerHTML = (STATE.profil.peran_guru === "Guru Mapel" && !isWaliHere) ? optHtml : `<option value="Tematik">Tematik (Harian)</option>` + optHtml;
     }
 
     async function loadMasterAtp() {
@@ -1811,7 +1927,7 @@
       if (jenis === "RPM - Modul Ajar") {
         box.innerHTML = `
           <div class="flex-between" style="margin-bottom:10px;">
-            <div style="font-weight:700;color:#064e3b;font-size:13.5px;">Opsi Khusus RPM / Modul Ajar</div>
+            <div style="font-weight:700;color:#09090b;font-size:13.5px;">Opsi Khusus RPM / Modul Ajar</div>
             ${strInfo ? `<span class="badge badge-blue">Struktur Baku: ${strInfo.jp_intrakurikuler} JP Intra + ${strInfo.jp_kokurikuler} JP Kokurikuler / Mgg</span>` : ''}
           </div>
           <div class="grid-3">
@@ -1839,7 +1955,7 @@
                <strong>Info Minggu Efektif Baku (Super Admin):</strong> Semester 1 = <strong>${m1} minggu</strong>, Semester 2 = <strong>${m2} minggu</strong>. (Struktur JP khusus mapel "${curMapel}" belum diisi Super Admin).
              </div>`;
         box.innerHTML = `
-          <div style="font-weight:700;color:#064e3b;margin-bottom:10px;font-size:13.5px;">Opsi Khusus Program Tahunan &amp; Program Semester (Sinkron Otomatis)</div>
+          <div style="font-weight:700;color:#09090b;margin-bottom:10px;font-size:13.5px;">Opsi Khusus Program Tahunan &amp; Program Semester (Sinkron Otomatis)</div>
           ${infoStrukturHtml}
           <div class="grid-2">
             <div class="form-group" style="margin-bottom:0;"><label>Tahun Ajaran (Otomatis dari Sekolah)</label><input id="dynTa" class="input" value="${STATE.sekolah?.tahun_ajaran || '2026/2027'}" readonly style="background:#f8fafc;" /></div>
@@ -1847,7 +1963,7 @@
           </div>`;
       } else if (jenis === "LKPD & Asesmen") {
         box.innerHTML = `
-          <div style="font-weight:700;color:#064e3b;margin-bottom:10px;font-size:13.5px;">Opsi Khusus LKPD &amp; Rubrik Asesmen</div>
+          <div style="font-weight:700;color:#09090b;margin-bottom:10px;font-size:13.5px;">Opsi Khusus LKPD &amp; Rubrik Asesmen</div>
           <div class="grid-3">
             <div class="form-group" style="margin-bottom:0;"><label>Bentuk LKPD</label><select id="dynBentuk" class="input"><option>Individu</option><option>Kelompok (Kolaboratif)</option><option>Eksperimen / Praktik</option></select></div>
             <div class="form-group" style="margin-bottom:0;"><label>Jumlah Aktivitas / Soal</label><input id="dynJmlSoal" type="number" class="input" value="5" /></div>
@@ -1867,7 +1983,7 @@
         const uraianOpts = [0, 1, 2, 3, 4, 5, 10].map(n => `<option value="${n}" ${n===5?'selected':''}>${n} Soal</option>`).join("");
 
         box.innerHTML = `
-          <div style="font-weight:700;color:#064e3b;margin-bottom:10px;font-size:13.5px;">Opsi Khusus Bank Soal &amp; Kisi-Kisi (Jumlah Presisi)</div>
+          <div style="font-weight:700;color:#09090b;margin-bottom:10px;font-size:13.5px;">Opsi Khusus Bank Soal &amp; Kisi-Kisi (Jumlah Presisi)</div>
           <div class="grid-2" style="margin-bottom:10px;">
             <div class="form-group" style="margin-bottom:0;">
               <label>Jenis Evaluasi *</label>
@@ -1890,7 +2006,7 @@
           <div id="wrapDynBabMulti" class="form-group hidden" style="margin-bottom:10px;">
             <div class="flex-between" style="margin-bottom:5px;">
               <label style="margin:0;">Pilih Bab yang Akan Ditampilkan pada Asesmen *</label>
-              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#047857;cursor:pointer;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#18181b;cursor:pointer;">
                 <input type="checkbox" checked onchange="toggleAllDynBabs(this)" /> Pilih Semua Bab
               </label>
             </div>
@@ -1905,7 +2021,7 @@
       } else {
         // Laporan Keadaan Kelas (AI)
         box.innerHTML = `
-          <div style="font-weight:700;color:#064e3b;margin-bottom:8px;font-size:13.5px;">Laporan Keadaan Kelas Otomatis (Bahasa Konstruktif &amp; Profesional)</div>
+          <div style="font-weight:700;color:#09090b;margin-bottom:8px;font-size:13.5px;">Laporan Keadaan Kelas Otomatis (Bahasa Konstruktif &amp; Profesional)</div>
           <div class="alert-box alert-success" style="margin-bottom:10px;padding:10px 12px;font-size:12.5px;">
             Sistem otomatis merangkum data riil <strong>Kelas ${STATE.kelasAktif}</strong> (jumlah siswa L/P, kehadiran, Deteksi Dini, capaian nilai, catatan BK, dan jurnal mengajar) lalu menyusunnya menjadi laporan resmi dengan bahasa konstruktif.
           </div>
@@ -2345,7 +2461,7 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
             ${grouped[kel].map(item => `
               <div class="folder-file-row">
                 <div>
-                  <a href="#" onclick="bukaDokumenArsip('${item.id}');return false;" style="font-weight:700;color:#047857;text-decoration:none;font-size:14px;">${item.judul}</a>
+                  <a href="#" onclick="bukaDokumenArsip('${item.id}');return false;" style="font-weight:700;color:#18181b;text-decoration:none;font-size:14px;">${item.judul}</a>
                   <div style="font-size:12px;color:#64748b;">Kelas ${item.kelas || '-'} ${item.mapel ? '• '+item.mapel : ''} • ${window.formatTanggalID(item.created_at)} ${item.drive_web_url ? '• Tersimpan di Google Drive' : ''}</div>
                 </div>
                 <div class="flex" style="gap:6px;">
@@ -2783,9 +2899,9 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
         const str = getStrukturMapelAktif(mp);
         const jpLbl = str ? `${str.jp_intrakurikuler + str.jp_kokurikuler} JP/mgg` : "JP belum diatur";
         const fillCls = pct >= 70 ? "ok" : (pct >= 35 ? "warn" : "danger");
-        return `<div style="border:1px solid #d1fae5;border-radius:10px;padding:11px 13px;background:#fff;">
+        return `<div style="border:1px solid #fef08a;border-radius:10px;padding:11px 13px;background:#fff;">
           <div class="flex-between">
-            <strong style="color:#064e3b;font-size:13.5px;">${mp}</strong>
+            <strong style="color:#09090b;font-size:13.5px;">${mp}</strong>
             <span class="badge ${pct>=70?'badge-green':(pct>=35?'badge-yellow':'badge-red')}">${pct}%</span>
           </div>
           <div class="prog-track"><div class="prog-fill ${fillCls}" style="width:${pct}%;"></div></div>
@@ -2808,19 +2924,30 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
       const ym = document.getElementById("guruKalBulan")?.value || window.todayISO().slice(0, 7);
       window.renderKalenderPendidikan("guruKalenderWrap", GURU_KALENDER, ym, {});
     }
-    // ==================== MODUL CBT OFFLINE, TEKS ARAB & BANK SOAL LINTAS TAHUN (v1.1) ====================
+    // ==================== MODUL CBT OFFLINE v2.0 (SUB-TAB, GAMBAR BASE64, ARAB, BOBOT, ANULIR, RE-GRADE, RESET INDIVIDU) ====================
     let CBT_SOAL = [];
     let CBT_EDIT_ID = null;
     let CBT_BANK_EDIT_ID = null;
     let CBT_BANK_LIST = [];
     let CBT_HASIL_CURRENT = [];
-    let CBT_HASIL_JUDUL = "";
+    let CBT_HASIL_PAKET = null;
     let CBT_LAST_INPUT = null;
+
+    function switchCbtSub(sub) {
+      ["bank", "editor", "sesi", "hasil"].forEach(k => {
+        const panel = document.getElementById("cbtSub-" + k);
+        const btn = document.getElementById("cbtSubBtn" + k.charAt(0).toUpperCase() + k.slice(1));
+        if (panel) panel.classList.toggle("hidden", k !== sub);
+        if (btn) btn.classList.toggle("active", k === sub);
+      });
+      if (sub === "bank") loadBankSoalCbt();
+      if (sub === "sesi") loadCbtPaketGuru();
+      if (sub === "hasil") loadCbtPaketGuru(true);
+    }
 
     function hasArabicChars(str) {
       return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(str || ""));
     }
-
     function trackFocusArab(el) { CBT_LAST_INPUT = el; }
 
     function sisipArab(ch) {
@@ -2830,9 +2957,53 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
       const end = el.selectionEnd ?? el.value.length;
       el.value = el.value.slice(0, start) + ch + el.value.slice(end);
       el.focus();
-      const pos = start + ch.length;
-      el.setSelectionRange(pos, pos);
+      el.setSelectionRange(start + ch.length, start + ch.length);
       el.dispatchEvent(new Event("change"));
+    }
+
+    // Kompres gambar di browser agar ringan disimpan di Supabase & IndexedDB offline (maks 680px, ~30-60KB)
+    function compressImageToBase64(file, maxW = 680, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error("File tidak dipilih."));
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Gagal membaca gambar."));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Gagal memuat file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadGambarSoalCbt(idx, inputEl) {
+      const file = inputEl.files[0]; if (!file) return;
+      try {
+        CBT_SOAL[idx].gambar = await compressImageToBase64(file, 720, 0.75);
+        renderSoalCbtEditor();
+      } catch (e) { alert(e.message); }
+      finally { inputEl.value = ""; }
+    }
+
+    async function uploadGambarOpsiCbt(idx, optKey, inputEl) {
+      const file = inputEl.files[0]; if (!file) return;
+      try {
+        if (!CBT_SOAL[idx].opsi_gambar) CBT_SOAL[idx].opsi_gambar = {};
+        CBT_SOAL[idx].opsi_gambar[optKey] = await compressImageToBase64(file, 420, 0.72);
+        renderSoalCbtEditor();
+      } catch (e) { alert(e.message); }
+      finally { inputEl.value = ""; }
     }
 
     function resetFormCbt() {
@@ -2842,11 +3013,13 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
       document.getElementById("cbtJudul").value = "";
       document.getElementById("cbtKode").value = "";
       document.getElementById("cbtMapel").value = (STATE.mapelList && STATE.mapelList[0]) || "";
+      document.getElementById("cbtKategori").value = "UH";
       document.getElementById("cbtKelas").value = STATE.kelasAktif || "7A";
       document.getElementById("cbtDurasi").value = 60;
       document.getElementById("cbtPin").value = "123456";
       document.getElementById("cbtModeArab").checked = false;
       document.getElementById("cbtAcakSoal").checked = true;
+      if (document.getElementById("cbtAcakOpsi")) document.getElementById("cbtAcakOpsi").checked = false;
       document.getElementById("cbtTampilNilai").checked = true;
       document.getElementById("cbtBagikanBank").checked = false;
       renderSoalCbtEditor();
@@ -2855,16 +3028,13 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
     function kosongkanEditorCbt() {
       if (!CBT_SOAL.length) return;
       if (!confirm(`Hapus semua ${CBT_SOAL.length} butir soal dari editor saat ini?`)) return;
-      CBT_SOAL = [];
-      renderSoalCbtEditor();
+      CBT_SOAL = []; renderSoalCbtEditor();
     }
 
     function geserSoalCbt(idx, arah) {
       const target = idx + arah;
       if (target < 0 || target >= CBT_SOAL.length) return;
-      const tmp = CBT_SOAL[idx];
-      CBT_SOAL[idx] = CBT_SOAL[target];
-      CBT_SOAL[target] = tmp;
+      [CBT_SOAL[idx], CBT_SOAL[target]] = [CBT_SOAL[target], CBT_SOAL[idx]];
       renderSoalCbtEditor();
     }
 
@@ -2877,62 +3047,117 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
 
     function renderSoalCbtEditor() {
       const cnt = document.getElementById("cbtCountSoal");
+      const subCnt = document.getElementById("cbtSubCount");
+      const totBobotEl = document.getElementById("cbtTotalBobot");
       const wrap = document.getElementById("cbtSoalEditorList");
       if (!wrap) return;
       const globalArab = !!document.getElementById("cbtModeArab")?.checked;
-      cnt.textContent = CBT_SOAL.length;
+      const totalBobot = CBT_SOAL.reduce((acc, s) => acc + (Number(s.bobot) || 1), 0);
+      if (cnt) cnt.textContent = CBT_SOAL.length;
+      if (subCnt) subCnt.textContent = CBT_SOAL.length;
+      if (totBobotEl) totBobotEl.textContent = totalBobot;
 
       wrap.innerHTML = CBT_SOAL.map((s, idx) => {
+        const tipe = (s.tipe || "pg").toLowerCase();
         const isArab = globalArab || !!s.arab || hasArabicChars(s.pertanyaan);
         const inpCls = isArab ? "input arabic-input" : "input";
         const dirAttr = isArab ? 'dir="rtl"' : 'dir="auto"';
+        const bobot = Number(s.bobot) || 1;
+        const pctSkala = totalBobot > 0 ? ((bobot / totalBobot) * 100).toFixed(1) : "0";
         const showPreview = isArab && String(s.pertanyaan || "").trim() !== "";
+
+        let opsiEditorHtml = "";
+        if (tipe === "bs") {
+          opsiEditorHtml = `<div style="margin-top:8px;padding:8px 12px;background:#f8fafc;border-radius:8px;font-size:13px;">
+            Tipe <strong>Benar / Salah</strong> — pilih kunci jawaban di bawah (B = Benar, S = Salah).
+          </div>`;
+        } else {
+          opsiEditorHtml = `<div class="grid-2" style="margin-top:8px;">
+            ${["A","B","C","D"].map(o => {
+              const val = String(s.opsi?.[o] || "");
+              const oImg = s.opsi_gambar?.[o] || "";
+              const optArab = isArab || hasArabicChars(val);
+              return `<div style="border:1px solid #e2e8f0;padding:8px;border-radius:10px;background:#fff;">
+                <input class="${optArab ? "input arabic-input" : "input"}" ${optArab ? 'dir="rtl"' : 'dir="auto"'} placeholder="Pilihan ${o}" value="${val.replace(/"/g,"&quot;")}" onfocus="trackFocusArab(this)" onchange="CBT_SOAL[${idx}].opsi['${o}']=this.value" />
+                <div class="flex-between" style="margin-top:5px;">
+                  <label class="btn btn-outline btn-sm" style="margin:0;min-height:28px;padding:2px 8px;font-size:11px;">+ Gambar ${o}<input type="file" accept="image/*" class="hidden" onchange="uploadGambarOpsiCbt(${idx},'${o}',this)" /></label>
+                  ${oImg ? `<button type="button" class="btn btn-danger btn-sm" style="min-height:28px;padding:2px 8px;font-size:11px;" onclick="delete CBT_SOAL[${idx}].opsi_gambar['${o}'];renderSoalCbtEditor();">Hapus Gbr</button>` : ""}
+                </div>
+                ${oImg ? `<img src="${oImg}" class="cbt-opt-img" />` : ""}
+              </div>`;
+            }).join("")}
+          </div>`;
+        }
+
+        let kunciControl = "";
+        if (tipe === "bs") {
+          kunciControl = `<select class="input" onchange="CBT_SOAL[${idx}].kunci=this.value">
+            <option value="B" ${s.kunci==="B"?"selected":""}>Kunci: BENAR (B)</option>
+            <option value="S" ${s.kunci==="S"?"selected":""}>Kunci: SALAH (S)</option>
+          </select>`;
+        } else if (tipe === "pgk") {
+          kunciControl = `<input class="input" value="${String(s.kunci || "A,B").toUpperCase()}" placeholder="Kunci multi, mis: A,C" onchange="CBT_SOAL[${idx}].kunci=this.value.toUpperCase().replace(/\\s+/g,'')" />`;
+        } else {
+          kunciControl = `<select class="input" onchange="CBT_SOAL[${idx}].kunci=this.value">
+            ${["A","B","C","D"].map(o => `<option value="${o}" ${s.kunci===o?"selected":""}>Kunci Jawaban: ${o}</option>`).join("")}
+          </select>`;
+        }
+
         return `
-        <div class="cbt-q-card">
+        <div class="cbt-q-card" style="${s.anulir ? 'border-color:#dc2626;background:#fef2f2;' : ''}">
           <div class="flex-between" style="margin-bottom:8px;">
             <div class="flex" style="gap:8px;align-items:center;flex-wrap:wrap;">
-              <strong style="color:#064e3b;">Soal #${idx + 1}</strong>
-              <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#065f46;cursor:pointer;">
-                <input type="checkbox" style="width:auto;min-height:auto;" ${s.arab ? "checked" : ""} onchange="CBT_SOAL[${idx}].arab=this.checked;renderSoalCbtEditor();" /> Arab (RTL)
+              <strong style="color:#09090b;">Soal #${idx + 1}</strong>
+              <select class="input" style="width:auto;min-height:30px;padding:2px 8px;font-size:12px;" onchange="CBT_SOAL[${idx}].tipe=this.value;if(this.value==='bs')CBT_SOAL[${idx}].kunci='B';renderSoalCbtEditor();">
+                <option value="pg" ${tipe==='pg'?'selected':''}>PG (A-D)</option>
+                <option value="bs" ${tipe==='bs'?'selected':''}>Benar/Salah</option>
+                <option value="pgk" ${tipe==='pgk'?'selected':''}>PG Kompleks</option>
+              </select>
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;cursor:pointer;">
+                <input type="checkbox" style="width:auto;min-height:auto;" ${s.arab ? "checked" : ""} onchange="CBT_SOAL[${idx}].arab=this.checked;renderSoalCbtEditor();" /> Arab RTL
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#dc2626;cursor:pointer;" title="Jika dicentang, soal ini diberi bonus benar semua saat Re-grade">
+                <input type="checkbox" style="width:auto;min-height:auto;" ${s.anulir ? "checked" : ""} onchange="CBT_SOAL[${idx}].anulir=this.checked;renderSoalCbtEditor();" /> Anulir (Bonus)
               </label>
             </div>
             <div class="flex" style="gap:4px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" title="Naik" ${idx===0?"disabled":""} onclick="geserSoalCbt(${idx},-1)">&uarr;</button>
-              <button type="button" class="btn btn-outline btn-sm" title="Turun" ${idx===CBT_SOAL.length-1?"disabled":""} onclick="geserSoalCbt(${idx},1)">&darr;</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">+ Gambar Soal<input type="file" accept="image/*" class="hidden" onchange="uploadGambarSoalCbt(${idx},this)" /></label>
+              <button type="button" class="btn btn-outline btn-sm" ${idx===0?"disabled":""} onclick="geserSoalCbt(${idx},-1)">&uarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" ${idx===CBT_SOAL.length-1?"disabled":""} onclick="geserSoalCbt(${idx},1)">&darr;</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="duplikatSoalCbt(${idx})">Duplikat</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="CBT_SOAL.splice(${idx},1);renderSoalCbtEditor();">Hapus</button>
             </div>
           </div>
-          <textarea class="${inpCls}" ${dirAttr} rows="2" placeholder="Tulis pertanyaan (mendukung teks Indonesia maupun Arab berharakat)..." onfocus="trackFocusArab(this)" onchange="CBT_SOAL[${idx}].pertanyaan=this.value">${(s.pertanyaan || "").replace(/</g,"&lt;")}</textarea>
+
+          ${s.gambar ? `<div class="flex" style="align-items:flex-start;gap:10px;margin-bottom:8px;"><img src="${s.gambar}" class="cbt-img-thumb" style="margin:0;" /><button type="button" class="btn btn-danger btn-sm" onclick="CBT_SOAL[${idx}].gambar='';renderSoalCbtEditor();">Hapus Gambar</button></div>` : ""}
+
+          <textarea class="${inpCls}" ${dirAttr} rows="2" placeholder="Tulis pertanyaan (Indonesia atau Arab berharakat)..." onfocus="trackFocusArab(this)" onchange="CBT_SOAL[${idx}].pertanyaan=this.value">${(s.pertanyaan || "").replace(/</g,"&lt;")}</textarea>
           ${showPreview ? `<div class="cbt-arab-preview">${(s.pertanyaan || "").replace(/</g,"&lt;")}</div>` : ""}
-          <div class="grid-2" style="margin-top:8px;">
-            ${["A","B","C","D"].map(o => {
-              const val = String(s.opsi?.[o] || "");
-              const optArab = isArab || hasArabicChars(val);
-              return `<input class="${optArab ? "input arabic-input" : "input"}" ${optArab ? 'dir="rtl"' : 'dir="auto"'} placeholder="Pilihan ${o}" value="${val.replace(/"/g,"&quot;")}" onfocus="trackFocusArab(this)" onchange="CBT_SOAL[${idx}].opsi['${o}']=this.value" />`;
-            }).join("")}
-          </div>
-          <div class="grid-2" style="margin-top:8px;">
-            <select class="input" onchange="CBT_SOAL[${idx}].kunci=this.value">
-              ${["A","B","C","D"].map(o => `<option value="${o}" ${s.kunci===o?"selected":""}>Kunci Jawaban: ${o}</option>`).join("")}
-            </select>
-            <input type="number" class="input" value="${s.bobot || 1}" min="1" onchange="CBT_SOAL[${idx}].bobot=Number(this.value)||1" placeholder="Bobot Nilai" />
+          ${opsiEditorHtml}
+
+          <div class="grid-3" style="margin-top:8px;align-items:center;">
+            <div>${kunciControl}</div>
+            <div><input type="number" class="input" value="${bobot}" min="1" onchange="CBT_SOAL[${idx}].bobot=Math.max(1,Number(this.value)||1);renderSoalCbtEditor();" placeholder="Bobot Poin" /></div>
+            <div style="font-size:12px;font-weight:700;color:#475569;">Nilai: <span class="badge badge-yellow">${pctSkala} poin / 100</span></div>
           </div>
         </div>`;
-      }).join("") || `<p style="color:#64748b;font-size:13px;">Belum ada butir soal. Gunakan <strong>+ Generate Soal AI</strong>, klik <strong>+ Tambah Manual</strong>, atau muat dari <strong>Bank Soal Tersimpan</strong> di bawah.</p>`;
+      }).join("") || `<p style="color:#64748b;font-size:13px;">Belum ada butir soal. Gunakan <strong>+ Generate AI</strong>, klik <strong>+ PG / + B/S / + PG Kompleks</strong>, atau muat dari <strong>Bank Soal Permanen</strong>.</p>`;
     }
 
-    function tambahSoalManualCbt() {
+    function tambahSoalManualCbt(tipe = "pg") {
       const globalArab = !!document.getElementById("cbtModeArab")?.checked;
       CBT_SOAL.push({
         id: "q" + Date.now() + "_" + CBT_SOAL.length,
         nomor: CBT_SOAL.length + 1,
-        tipe: "pg",
+        tipe: tipe,
         pertanyaan: "",
+        gambar: "",
         opsi: { A: "", B: "", C: "", D: "" },
-        kunci: "A",
+        opsi_gambar: {},
+        kunci: tipe === "bs" ? "B" : (tipe === "pgk" ? "A,B" : "A"),
         bobot: 1,
-        arab: globalArab
+        arab: globalArab,
+        anulir: false
       });
       renderSoalCbtEditor();
     }
@@ -2940,77 +3165,78 @@ WAJIB kembalikan HANYA objek JSON valid dengan skema PERSIS berikut:
     async function generateSoalCbtAi() {
       const apiKey = getActiveApiKey();
       if (!apiKey) return alert("Tempelkan Gemini API Key di menu Pengaturan & API Key terlebih dahulu.");
-      const mapel = document.getElementById("cbtMapel").value.trim() || "Al-Qur'an Hadis";
+      const mapel = document.getElementById("cbtMapel").value.trim() || "Matematika";
       const kelas = document.getElementById("cbtKelas").value.trim() || STATE.kelasAktif || "7A";
       const topik = document.getElementById("cbtAiTopik").value.trim();
-      const jumlah = Math.min(40, Math.max(1, Number(document.getElementById("cbtAiJumlah").value) || 10));
-      const level = document.getElementById("cbtAiLevel").value;
+      const jumlah = Math.min(40, Math.max(1, Number(document.getElementById("cbtAiJumlah").value) || 5));
+      const tipe = document.getElementById("cbtAiTipe").value || "pg";
       const bahasa = document.getElementById("cbtAiBahasa").value;
-      if (!topik) return alert("Isi Topik / Surah / Bab Materi terlebih dahulu.");
+      if (!topik) return alert("Isi Topik / Bab / Surah terlebih dahulu.");
 
       let instruksiBahasa = "Gunakan Bahasa Indonesia yang baik, jelas, dan baku.";
       if (bahasa === "arab_penuh") {
-        instruksiBahasa = "WAJIB tulis seluruh pertanyaan dan seluruh opsi A, B, C, D dalam BAHASA ARAB FUSHA dengan HARAKAT / TASYKIL LENGKAP (فَتْحَة، كَسْرَة، ضَمَّة، سُكُون، شَدَّة) yang akurat dan benar secara nahwu & sharaf.";
+        instruksiBahasa = "WAJIB tulis seluruh pertanyaan dan opsi dalam BAHASA ARAB FUSHA dengan HARAKAT/TASYKIL LENGKAP.";
         document.getElementById("cbtModeArab").checked = true;
       } else if (bahasa === "campuran_arab") {
-        instruksiBahasa = "Tulis pengantar pertanyaan dalam Bahasa Indonesia, namun WAJIB sertakan potongan ayat Al-Qur'an, Hadis, lafaz, atau kosakata dalam TEKS ARAB BERHARAKAT LENGKAP (tasykil akurat) pada pertanyaan dan/atau opsi jawaban sesuai materi.";
+        instruksiBahasa = "Tulis pengantar dalam Bahasa Indonesia, dan WAJIB sertakan potongan ayat/hadis/kosakata dalam TEKS ARAB BERHARAKAT LENGKAP.";
       }
 
+      let instruksiTipe = `Tipe: Pilihan Ganda (opsi A, B, C, D, kunci 1 huruf misal "A").`;
+      if (tipe === "bs") instruksiTipe = `Tipe: Benar/Salah (pertanyaan berupa pernyataan, opsi kosong {}, kunci "B" untuk Benar atau "S" untuk Salah).`;
+      if (tipe === "pgk") instruksiTipe = `Tipe: Pilihan Ganda Kompleks (opsi A, B, C, D, kunci berisi 2 atau 3 jawaban benar dipisah koma misal "A,C").`;
+
       const btn = document.getElementById("btnGenCbtAi");
-      btn.disabled = true; btn.textContent = "Menyusun soal AI...";
+      btn.disabled = true; btn.textContent = "Menyusun AI...";
       try {
-        const sys = "Anda adalah penyusun soal CBT profesional jenjang MTs/SMP (Kurikulum Merdeka Fase D & Kemenag RI). Kembalikan HANYA JSON murni valid sesuai skema tanpa teks tambahan.";
-        const prompt = `Buat tepat ${jumlah} soal pilihan ganda (opsi A, B, C, D) jenjang MTs/SMP kelas ${kelas}, mata pelajaran ${mapel}, topik "${topik}", level kognitif: ${level}.
-ATURAN BAHASA: ${instruksiBahasa}
-WAJIB kembalikan JSON valid:
-{"soal":[{"pertanyaan":"string","opsi":{"A":"string","B":"string","C":"string","D":"string"},"kunci":"A","bobot":1,"arab":${bahasa === "arab_penuh" ? "true" : "false"}}]}`;
+        const sys = "Anda adalah penyusun soal CBT profesional jenjang MTs/SMP (Fase D). Kembalikan HANYA JSON murni valid.";
+        const prompt = `Buat tepat ${jumlah} soal jenjang MTs/SMP kelas ${kelas}, mapel ${mapel}, topik "${topik}".
+${instruksiTipe}
+${instruksiBahasa}
+Kembalikan JSON valid:
+{"soal":[{"tipe":"${tipe}","pertanyaan":"string","opsi":{"A":"...","B":"...","C":"...","D":"..."},"kunci":"A","bobot":1,"arab":${bahasa==="arab_penuh"?"true":"false"}}]}`;
         const res = await window.callGeminiJsonClient(apiKey, sys, prompt);
         const list = Array.isArray(res.soal) ? res.soal : [];
         if (!list.length) throw new Error("AI tidak mengembalikan daftar soal.");
         const now = Date.now();
         list.forEach((x, i) => {
-          const pert = String(x.pertanyaan || "");
           CBT_SOAL.push({
             id: "q" + now + "_" + i,
             nomor: CBT_SOAL.length + 1,
-            tipe: "pg",
-            pertanyaan: pert,
+            tipe: tipe,
+            pertanyaan: String(x.pertanyaan || ""),
+            gambar: "",
             opsi: x.opsi || { A: "", B: "", C: "", D: "" },
-            kunci: String(x.kunci || "A").trim().toUpperCase().slice(0, 1),
+            opsi_gambar: {},
+            kunci: String(x.kunci || (tipe === "bs" ? "B" : "A")).trim().toUpperCase(),
             bobot: Number(x.bobot) || 1,
-            arab: bahasa === "arab_penuh" || !!x.arab
+            arab: bahasa === "arab_penuh" || !!x.arab,
+            anulir: false
           });
         });
         renderSoalCbtEditor();
-        alert(`Berhasil menambahkan ${list.length} soal ke editor! Total sekarang: ${CBT_SOAL.length} soal.\nSilakan edit/tambah/kurangi lalu simpan ke Bank Soal atau aktifkan sebagai Ujian CBT.`);
-      } catch (err) {
-        alert("Gagal generate soal CBT: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "+ Generate Soal AI";
-      }
+        alert(`Berhasil menambahkan ${list.length} soal ke editor! Total sekarang: ${CBT_SOAL.length} soal.`);
+      } catch (err) { alert("Gagal generate soal: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "+ Generate AI"; }
     }
 
-    // ==================== BANK SOAL PERMANEN (LINTAS TAHUN AJARAN) ====================
+    // ==================== BANK SOAL PERMANEN ====================
     async function simpanKeBankSoalCbt() {
       const namaPaket = document.getElementById("cbtJudul").value.trim();
       const mapel = document.getElementById("cbtMapel").value.trim();
       const kelas = document.getElementById("cbtKelas").value.trim() || STATE.kelasAktif || "7";
-      if (!namaPaket || !mapel) return alert("Isi Judul Ujian / Nama Paket dan Mata Pelajaran terlebih dahulu.");
-      if (!CBT_SOAL.length) return alert("Belum ada butir soal untuk disimpan ke Bank Soal.");
+      const kategori = document.getElementById("cbtKategori").value || "UH";
+      if (!namaPaket || !mapel) return alert("Isi Nama Paket dan Mata Pelajaran terlebih dahulu.");
+      if (!CBT_SOAL.length) return alert("Belum ada butir soal untuk disimpan.");
 
       const payload = {
-        sekolah_id: STATE.sekolah.id,
-        guru_id: STATE.profil.id,
-        nama_paket: namaPaket,
-        mata_pelajaran: mapel,
-        kelas: kelas,
+        sekolah_id: STATE.sekolah.id, guru_id: STATE.profil.id,
+        nama_paket: namaPaket, mata_pelajaran: mapel, kelas, kategori,
         tahun_ajaran_asal: STATE.sekolah?.tahun_ajaran || "2026/2027",
         mode_arab: !!document.getElementById("cbtModeArab").checked,
         bagikan_ke_sekolah: !!document.getElementById("cbtBagikanBank").checked,
         soal_json: CBT_SOAL.map((s, i) => ({ ...s, nomor: i + 1 })),
         updated_at: new Date().toISOString()
       };
-
       const btn = document.getElementById("btnSimpanBankSoal");
       btn.disabled = true; btn.textContent = "Menyimpan Bank...";
       try {
@@ -3018,20 +3244,16 @@ WAJIB kembalikan JSON valid:
           ? await window.sb.from("cbt_bank_soal").update(payload).eq("id", CBT_BANK_EDIT_ID)
           : await window.sb.from("cbt_bank_soal").insert(payload);
         if (res.error) throw res.error;
-        alert(`Paket "${namaPaket}" (${CBT_SOAL.length} soal) berhasil disimpan ke Bank Soal Permanen!\nPaket ini tetap aman dan bisa dipakai ulang di Tahun Ajaran berikutnya.`);
+        alert(`Paket "${namaPaket}" (${CBT_SOAL.length} soal) tersimpan permanen di Bank Soal!`);
         CBT_BANK_EDIT_ID = null;
         await loadBankSoalCbt();
-      } catch (err) {
-        alert("Gagal menyimpan Bank Soal: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "Simpan ke Bank Soal (Arsip Lintas Tahun)";
-      }
+      } catch (err) { alert("Gagal simpan Bank Soal: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "Simpan ke Bank Soal (Arsip Lintas Tahun)"; }
     }
 
     async function loadBankSoalCbt() {
-      const { data, error } = await window.sb.from("cbt_bank_soal")
-        .select("*").order("updated_at", { ascending: false });
-      if (error) { console.warn("loadBankSoalCbt:", error); return; }
+      const { data, error } = await window.sb.from("cbt_bank_soal").select("*").order("updated_at", { ascending: false });
+      if (error) return;
       CBT_BANK_LIST = data || [];
       renderBankSoalCbt();
     }
@@ -3040,30 +3262,32 @@ WAJIB kembalikan JSON valid:
       const wrap = document.getElementById("cbtBankSoalList");
       if (!wrap) return;
       const q = (document.getElementById("bankCari")?.value || "").toLowerCase().trim();
+      const kat = document.getElementById("bankFltKategori")?.value || "";
+      const kls = document.getElementById("bankFltKelas")?.value || "";
       const list = CBT_BANK_LIST.filter(b => {
-        if (!q) return true;
-        return `${b.nama_paket} ${b.mata_pelajaran} ${b.kelas} ${b.tahun_ajaran_asal}`.toLowerCase().includes(q);
+        if (kat && b.kategori !== kat) return false;
+        if (kls && !String(b.kelas || "").includes(kls)) return false;
+        if (q && !`${b.nama_paket} ${b.mata_pelajaran} ${b.kelas} ${b.tahun_ajaran_asal}`.toLowerCase().includes(q)) return false;
+        return true;
       });
-
       wrap.innerHTML = list.map(b => {
         const isMine = b.guru_id === STATE.profil.id;
-        return `
-        <div class="folder-file-row">
+        return `<div class="folder-file-row">
           <div>
             <strong>${b.nama_paket}</strong>
-            <span class="badge badge-green" style="margin-left:6px;">${(b.soal_json||[]).length} Soal</span>
-            ${b.mode_arab ? '<span class="badge badge-yellow" style="margin-left:4px;">Teks Arab</span>' : ''}
-            ${b.bagikan_ke_sekolah ? '<span class="badge badge-blue" style="margin-left:4px;">Dibagikan</span>' : ''}
+            <span class="badge badge-yellow" style="margin-left:5px;">${b.kategori || "UH"}</span>
+            <span class="badge badge-blue" style="margin-left:4px;">${(b.soal_json||[]).length} Soal</span>
+            ${b.mode_arab ? '<span class="badge badge-green" style="margin-left:4px;">Arab</span>' : ''}
             <div style="font-size:12px;color:#64748b;margin-top:2px;">${b.mata_pelajaran} • Kelas ${b.kelas} • TA Asal: ${b.tahun_ajaran_asal || "-"}</div>
           </div>
           <div class="flex" style="gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-blue btn-sm" onclick="muatBankSoalKeEditor('${b.id}', false)">Gunakan Ulang</button>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="muatBankSoalKeEditor('${b.id}', false)">Gunakan Ulang</button>
             ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="muatBankSoalKeEditor('${b.id}', true)">Edit Bank</button>` : ''}
-            <button type="button" class="btn btn-outline btn-sm" onclick="eksporBankSoalJson('${b.id}')">Ekspor JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="eksporBankSoalJson('${b.id}')">JSON</button>
             ${isMine ? `<button type="button" class="btn btn-danger btn-sm" onclick="hapusBankSoalCbt('${b.id}','${b.nama_paket.replace(/'/g,"")}')">Hapus</button>` : ''}
           </div>
         </div>`;
-      }).join("") || `<p style="color:#64748b;font-size:13px;">Belum ada paket di Bank Soal. Buat soal di atas lalu klik <strong>Simpan ke Bank Soal</strong>.</p>`;
+      }).join("") || `<p style="color:#64748b;font-size:13px;">Belum ada paket di Bank Soal sesuai filter.</p>`;
     }
 
     function muatBankSoalKeEditor(bankId, modeEditBank) {
@@ -3074,15 +3298,13 @@ WAJIB kembalikan JSON valid:
       document.getElementById("cbtJudul").value = b.nama_paket;
       document.getElementById("cbtKode").value = "";
       document.getElementById("cbtMapel").value = b.mata_pelajaran;
+      document.getElementById("cbtKategori").value = b.kategori || "UH";
       document.getElementById("cbtKelas").value = b.kelas || STATE.kelasAktif || "7A";
       document.getElementById("cbtModeArab").checked = !!b.mode_arab;
       document.getElementById("cbtBagikanBank").checked = !!b.bagikan_ke_sekolah;
       CBT_SOAL = Array.isArray(b.soal_json) ? JSON.parse(JSON.stringify(b.soal_json)) : [];
       renderSoalCbtEditor();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      alert(modeEditBank
-        ? `Bank Soal "${b.nama_paket}" dimuat untuk diedit. Setelah selesai, klik "Simpan ke Bank Soal" untuk memperbarui.`
-        : `Bank Soal "${b.nama_paket}" (${CBT_SOAL.length} soal) berhasil dimuat ke editor!\nAnda bisa mengedit/tambah/kurangi soal, lalu isi Kode Ujian baru untuk mengaktifkannya.`);
+      switchCbtSub("editor");
     }
 
     async function hapusBankSoalCbt(id, nama) {
@@ -3092,14 +3314,10 @@ WAJIB kembalikan JSON valid:
     }
 
     function eksporBankSoalJson(bankId) {
-      const b = CBT_BANK_LIST.find(x => x.id === bankId);
-      if (!b) return;
+      const b = CBT_BANK_LIST.find(x => x.id === bankId); if (!b) return;
       const blob = new Blob([JSON.stringify(b, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `BankSoal_${b.nama_paket.replace(/[^a-zA-Z0-9]+/g, "_")}.json`;
-      a.click();
+      const a = document.createElement("a"); a.href = url; a.download = `BankSoal_${b.nama_paket.replace(/[^a-zA-Z0-9]+/g, "_")}.json`; a.click();
       URL.revokeObjectURL(url);
     }
 
@@ -3111,38 +3329,40 @@ WAJIB kembalikan JSON valid:
         if (!soalArr.length) throw new Error("File JSON tidak berisi daftar soal.");
         document.getElementById("cbtJudul").value = parsed.nama_paket || parsed.judul_ujian || "Paket Impor";
         document.getElementById("cbtMapel").value = parsed.mata_pelajaran || "";
+        document.getElementById("cbtKategori").value = parsed.kategori || "UH";
         document.getElementById("cbtKelas").value = parsed.kelas || STATE.kelasAktif || "7A";
         document.getElementById("cbtModeArab").checked = !!parsed.mode_arab;
         CBT_SOAL = soalArr;
         renderSoalCbtEditor();
-        alert(`Berhasil mengimpor ${soalArr.length} soal ke editor! Klik "Simpan ke Bank Soal" untuk menyimpannya ke database.`);
+        switchCbtSub("editor");
       } catch (e) { alert("Gagal impor JSON: " + e.message); }
       finally { input.value = ""; }
     }
 
-    // ==================== PAKET UJIAN AKTIF & REKAP HASIL ====================
+    // ==================== SESI UJIAN, RE-GRADE, MONITORING & EDIT/RESET INDIVIDU ====================
     async function simpanPaketCbt() {
       if (isAdminLockedGuru()) return alert("Fitur administrasi sedang dikunci oleh Super Admin.");
+      const curPaket = (window._CBT_PAKETS || []).find(x => x.id === CBT_EDIT_ID);
       const payload = {
-        sekolah_id: STATE.sekolah.id,
-        guru_id: STATE.profil.id,
+        sekolah_id: STATE.sekolah.id, guru_id: STATE.profil.id,
         judul_ujian: document.getElementById("cbtJudul").value.trim(),
         kode_ujian: document.getElementById("cbtKode").value.trim().toUpperCase().replace(/\s+/g, ""),
         mata_pelajaran: document.getElementById("cbtMapel").value.trim(),
+        kategori: document.getElementById("cbtKategori").value || "UH",
         kelas: document.getElementById("cbtKelas").value.trim() || STATE.kelasAktif,
         durasi_menit: Number(document.getElementById("cbtDurasi").value) || 60,
         pin_pengawas: document.getElementById("cbtPin").value.trim() || "123456",
         acak_soal: document.getElementById("cbtAcakSoal").checked,
+        acak_opsi: !!document.getElementById("cbtAcakOpsi")?.checked,
         tampilkan_nilai: document.getElementById("cbtTampilNilai").checked,
         mode_arab: !!document.getElementById("cbtModeArab").checked,
+        versi_paket: curPaket ? ((Number(curPaket.versi_paket) || 1) + 1) : 1,
         tahun_ajaran: STATE.sekolah?.tahun_ajaran || "2026/2027",
         status: "aktif",
         soal_json: CBT_SOAL.map((s, i) => ({ ...s, nomor: i + 1 })),
         updated_at: new Date().toISOString()
       };
-      if (!payload.judul_ujian || !payload.kode_ujian || !payload.mata_pelajaran) {
-        return alert("Lengkapi Judul Ujian, Kode Ujian, dan Mata Pelajaran.");
-      }
+      if (!payload.judul_ujian || !payload.kode_ujian || !payload.mata_pelajaran) return alert("Lengkapi Nama Paket, Kode Ujian, dan Mata Pelajaran.");
       if (!CBT_SOAL.length) return alert("Tambahkan minimal 1 butir soal.");
 
       const btn = document.getElementById("btnSimpanPaketCbt");
@@ -3152,102 +3372,330 @@ WAJIB kembalikan JSON valid:
           ? await window.sb.from("cbt_paket_ujian").update(payload).eq("id", CBT_EDIT_ID)
           : await window.sb.from("cbt_paket_ujian").insert(payload);
         if (res.error) throw res.error;
-        alert(`Paket Ujian CBT berhasil disimpan & AKTIF!\nBagikan Kode Ujian ke siswa: ${payload.kode_ujian}`);
+        const wasEdit = !!CBT_EDIT_ID;
+        alert(wasEdit
+          ? `Perubahan soal disimpan (Versi v${payload.versi_paket})!\nJika siswa sudah ada yang mengumpulkan, klik tombol "Hitung Ulang (Re-grade)" di tab Jadwal & Sesi.`
+          : `Sesi Ujian CBT AKTIF! Bagikan Kode Ujian ke siswa: ${payload.kode_ujian}`);
         resetFormCbt();
         await loadCbtPaketGuru();
-      } catch (err) {
-        alert("Gagal menyimpan paket CBT: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "Simpan & Aktifkan Ujian CBT";
+        switchCbtSub("sesi");
+      } catch (err) { alert("Gagal menyimpan paket CBT: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "Simpan & Terbitkan Sesi Ujian CBT"; }
+    }
+
+    async function loadCbtPaketGuru(populateHasilDropdown = false) {
+      const { data } = await window.sb.from("cbt_paket_ujian").select("*").eq("guru_id", STATE.profil.id).order("created_at", { ascending: false });
+      const list = data || [];
+      window._CBT_PAKETS = list;
+
+      const elSesi = document.getElementById("cbtDaftarPaket");
+      if (elSesi) {
+        elSesi.innerHTML = list.map(p => `
+          <div class="folder-file-row">
+            <div>
+              <strong>${p.judul_ujian}</strong>
+              <span class="badge badge-yellow" style="margin-left:5px;">Kode: ${p.kode_ujian}</span>
+              <span class="badge ${p.status==='aktif'?'badge-green':'badge-blue'}" style="margin-left:4px;">${p.status.toUpperCase()} • v${p.versi_paket || 1}</span>
+              <div style="font-size:12px;color:#64748b;margin-top:2px;">${p.mata_pelajaran} (${p.kategori || "UH"}) • Kelas ${p.kelas} • ${(p.soal_json||[]).length} Soal • ${p.durasi_menit} Mnt • PIN: ${p.pin_pengawas}</div>
+            </div>
+            <div class="flex" style="gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue btn-sm" onclick="bukaHasilCbt('${p.id}')">Hasil &amp; Reset</button>
+              <button type="button" class="btn btn-yellow btn-sm" onclick="regradePaketCbt('${p.id}','${p.judul_ujian.replace(/'/g,"")}')">Re-grade</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cetakPaketCbtById('${p.id}', false)">Cetak PDF</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="editPaketCbt('${p.id}')">Edit Soal</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleStatusCbt('${p.id}','${p.status}')">${p.status==='aktif'?'Tutup':'Aktifkan'}</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="hapusPaketCbt('${p.id}','${p.judul_ujian.replace(/'/g,"")}')">Hapus</button>
+            </div>
+          </div>`).join("") || `<p style="color:#64748b;font-size:13px;">Belum ada sesi ujian CBT.</p>`;
+      }
+
+      const selH = document.getElementById("cbtPilihPaketHasil");
+      if (selH) {
+        const curVal = selH.value;
+        selH.innerHTML = `<option value="">-- Pilih Sesi Ujian --</option>` + list.map(p => `<option value="${p.id}">[${p.kode_ujian}] ${p.judul_ujian}</option>`).join("");
+        if (curVal && list.some(x => x.id === curVal)) selH.value = curVal;
+        else if (populateHasilDropdown && list.length && !selH.value) {
+          selH.value = list[0].id;
+          await lihatHasilCbt(list[0].id);
+        }
       }
     }
 
-    async function loadCbtPaketGuru() {
-      const { data } = await window.sb.from("cbt_paket_ujian")
-        .select("*").eq("guru_id", STATE.profil.id).order("created_at", { ascending: false });
-      const list = data || [];
-      window._CBT_PAKETS = list;
-      document.getElementById("cbtDaftarPaket").innerHTML = list.map(p => `
-        <div class="folder-file-row">
-          <div>
-            <strong>${p.judul_ujian}</strong>
-            <span class="badge badge-green" style="margin-left:6px;">Kode: ${p.kode_ujian}</span>
-            <span class="badge ${p.status==='aktif'?'badge-blue':'badge-yellow'}" style="margin-left:4px;">${p.status.toUpperCase()}</span>
-            ${p.mode_arab ? '<span class="badge badge-yellow" style="margin-left:4px;">Teks Arab</span>' : ''}
-            <div style="font-size:12px;color:#64748b;margin-top:2px;">${p.mata_pelajaran} • Kelas ${p.kelas} • ${(p.soal_json||[]).length} Soal • ${p.durasi_menit} Menit • PIN: ${p.pin_pengawas}</div>
-          </div>
-          <div class="flex" style="gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-blue btn-sm" onclick="lihatHasilCbt('${p.id}','${p.judul_ujian.replace(/'/g,"")}')">Lihat Hasil</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editPaketCbt('${p.id}')">Edit</button>
-            <button type="button" class="btn btn-yellow btn-sm" onclick="toggleStatusCbt('${p.id}','${p.status}')">${p.status==='aktif'?'Tutup':'Aktifkan'}</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="hapusPaketCbt('${p.id}','${p.judul_ujian.replace(/'/g,"")}')">Hapus</button>
-          </div>
-        </div>
-      `).join("") || `<p style="color:#64748b;font-size:13px;">Belum ada paket ujian CBT aktif.</p>`;
+    async function regradePaketCbt(paketId, judul) {
+      if (!confirm(`Hitung ulang (Re-grade) skor seluruh siswa pada "${judul}" berdasarkan kunci jawaban, bobot, & status anulir terbaru?`)) return;
+      const { data, error } = await window.sb.rpc("cbt_regrade_paket", { p_paket_id: paketId });
+      if (error || !data?.ok) return alert("Gagal Re-grade: " + (error?.message || data?.error));
+      alert(data.pesan);
+      if (CBT_HASIL_PAKET && CBT_HASIL_PAKET.id === paketId) await lihatHasilCbt(paketId);
     }
 
     function editPaketCbt(id) {
-      const p = (window._CBT_PAKETS || []).find(x => x.id === id);
-      if (!p) return;
-      CBT_EDIT_ID = p.id;
-      CBT_BANK_EDIT_ID = null;
+      const p = (window._CBT_PAKETS || []).find(x => x.id === id); if (!p) return;
+      CBT_EDIT_ID = p.id; CBT_BANK_EDIT_ID = null;
       document.getElementById("cbtJudul").value = p.judul_ujian;
       document.getElementById("cbtKode").value = p.kode_ujian;
       document.getElementById("cbtMapel").value = p.mata_pelajaran;
+      document.getElementById("cbtKategori").value = p.kategori || "UH";
       document.getElementById("cbtKelas").value = p.kelas;
       document.getElementById("cbtDurasi").value = p.durasi_menit;
       document.getElementById("cbtPin").value = p.pin_pengawas;
       document.getElementById("cbtModeArab").checked = !!p.mode_arab;
       document.getElementById("cbtAcakSoal").checked = !!p.acak_soal;
+      if (document.getElementById("cbtAcakOpsi")) document.getElementById("cbtAcakOpsi").checked = !!p.acak_opsi;
       document.getElementById("cbtTampilNilai").checked = !!p.tampilkan_nilai;
       CBT_SOAL = Array.isArray(p.soal_json) ? JSON.parse(JSON.stringify(p.soal_json)) : [];
       renderSoalCbtEditor();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      switchCbtSub("editor");
     }
 
     async function toggleStatusCbt(id, cur) {
-      const next = cur === "aktif" ? "selesai" : "aktif";
-      await window.sb.from("cbt_paket_ujian").update({ status: next }).eq("id", id);
+      await window.sb.from("cbt_paket_ujian").update({ status: cur === "aktif" ? "selesai" : "aktif" }).eq("id", id);
       await loadCbtPaketGuru();
     }
 
     async function hapusPaketCbt(id, judul) {
-      if (!confirm(`Hapus paket ujian "${judul}" beserta seluruh nilai siswa di dalamnya?`)) return;
+      if (!confirm(`Hapus sesi ujian "${judul}" beserta seluruh hasil siswa di dalamnya?`)) return;
       await window.sb.from("cbt_paket_ujian").delete().eq("id", id);
       await loadCbtPaketGuru();
     }
 
-    async function lihatHasilCbt(paketId, judul) {
-      const { data } = await window.sb.from("cbt_hasil_ujian")
-        .select("*").eq("paket_id", paketId).order("skor", { ascending: false });
+    async function bukaHasilCbt(paketId) {
+      switchCbtSub("hasil");
+      await loadCbtPaketGuru();
+      const sel = document.getElementById("cbtPilihPaketHasil");
+      if (sel) sel.value = paketId;
+      await lihatHasilCbt(paketId);
+    }
+
+    async function onPilihPaketHasilChange() {
+      const id = document.getElementById("cbtPilihPaketHasil").value;
+      if (id) await lihatHasilCbt(id);
+    }
+
+    async function lihatHasilCbt(paketId) {
+      const paket = (window._CBT_PAKETS || []).find(x => x.id === paketId) || { id: paketId, judul_ujian: "Ujian", mata_pelajaran: "" };
+      CBT_HASIL_PAKET = paket;
+      const { data } = await window.sb.from("cbt_hasil_ujian").select("*").eq("paket_id", paketId).order("skor", { ascending: false });
       CBT_HASIL_CURRENT = data || [];
-      CBT_HASIL_JUDUL = judul;
-      document.getElementById("cbtHasilWrap").classList.remove("hidden");
-      document.getElementById("cbtHasilTitle").textContent = `Rekap Nilai CBT: ${judul} (${CBT_HASIL_CURRENT.length} Siswa)`;
+      document.getElementById("cbtHasilTitle").textContent = `Hasil: ${paket.judul_ujian} (${CBT_HASIL_CURRENT.length} Siswa)`;
+      document.getElementById("cbtPushLegerBar").classList.toggle("hidden", CBT_HASIL_CURRENT.length === 0);
+
       document.getElementById("cbtHasilTbody").innerHTML = CBT_HASIL_CURRENT.map((h, i) => `
         <tr>
           <td>${i + 1}</td>
           <td>${h.nisn}</td>
-          <td><strong>${h.nama_siswa}</strong></td>
+          <td><strong>${h.nama_siswa}</strong>${h.catatan_guru ? `<br><small style="color:#b45309;">Catatan: ${h.catatan_guru}</small>` : ""}</td>
           <td>${h.kelas}</td>
-          <td><strong style="font-size:15px;color:#064e3b;">${h.skor}</strong></td>
+          <td><strong style="font-size:15px;color:#09090b;">${h.skor}</strong></td>
           <td>${h.jumlah_benar} / ${h.total_soal}</td>
           <td>${h.mode_offline_valid ? '<span class="badge badge-green">Offline Valid</span>' : '<span class="badge badge-red">Terdeteksi Online</span>'}</td>
           <td>${h.pelanggaran_keluar > 0 ? `<span class="badge badge-red">${h.pelanggaran_keluar}x</span>` : '<span class="badge badge-green">0</span>'}</td>
-          <td>${new Date(h.waktu_selesai).toLocaleString("id-ID")}</td>
-        </tr>
-      `).join("") || `<tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada siswa yang mengirim jawaban.</td></tr>`;
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="bukaEditIndividuCbt('${h.id}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetUjianIndividu('${h.id}','${h.nama_siswa.replace(/'/g,"")}')">Ujian Ulang</button>
+          </td>
+        </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada siswa yang mengirim jawaban.</td></tr>`;
+    }
+
+    function bukaEditIndividuCbt(hasilId) {
+      const h = CBT_HASIL_CURRENT.find(x => x.id === hasilId); if (!h) return;
+      document.getElementById("edIndId").value = h.id;
+      document.getElementById("edIndInfo").innerHTML = `<strong>${h.nama_siswa}</strong> (NISN: ${h.nisn} • Kelas ${h.kelas})`;
+      document.getElementById("edIndSkor").value = h.skor;
+      document.getElementById("edIndPel").value = h.pelanggaran_keluar || 0;
+      document.getElementById("edIndCat").value = h.catatan_guru || "";
+      document.getElementById("modalEditIndividuCbt").classList.remove("hidden");
+    }
+
+    async function simpanEditIndividuCbt() {
+      const id = document.getElementById("edIndId").value;
+      const skor = Number(document.getElementById("edIndSkor").value);
+      const pel = Math.max(0, Number(document.getElementById("edIndPel").value) || 0);
+      const cat = document.getElementById("edIndCat").value.trim();
+      const { error } = await window.sb.from("cbt_hasil_ujian").update({ skor, pelanggaran_keluar: pel, catatan_guru: cat }).eq("id", id);
+      if (error) return alert("Gagal menyimpan revisi: " + error.message);
+      document.getElementById("modalEditIndividuCbt").classList.add("hidden");
+      if (CBT_HASIL_PAKET) await lihatHasilCbt(CBT_HASIL_PAKET.id);
+    }
+
+    async function resetUjianIndividu(hasilId, namaSiswa) {
+      if (!confirm(`Reset hasil ujian milik "${namaSiswa}" agar siswa ini dapat mengunduh & mengulangi ujian dari awal dengan Kode Ujian yang sama?`)) return;
+      const { error } = await window.sb.from("cbt_hasil_ujian").delete().eq("id", hasilId);
+      if (error) return alert("Gagal mereset ujian siswa: " + error.message);
+      alert(`Berhasil! "${namaSiswa}" kini diizinkan mengulangi ujian di APK CBT.`);
+      if (CBT_HASIL_PAKET) await lihatHasilCbt(CBT_HASIL_PAKET.id);
+    }
+
+    async function resetUjianIndividuDariModal() {
+      const id = document.getElementById("edIndId").value;
+      const h = CBT_HASIL_CURRENT.find(x => x.id === id);
+      if (!h) return;
+      document.getElementById("modalEditIndividuCbt").classList.add("hidden");
+      await resetUjianIndividu(id, h.nama_siswa);
+    }
+
+    async function kirimHasilCbtKeLeger() {
+      if (!CBT_HASIL_PAKET || !CBT_HASIL_CURRENT.length) return alert("Belum ada hasil ujian.");
+      const col = document.getElementById("cbtTargetKolomLeger").value;
+      const mapel = CBT_HASIL_PAKET.mata_pelajaran;
+      if (!confirm(`Kirim ${CBT_HASIL_CURRENT.length} nilai CBT mapel "${mapel}" ke kolom Leger Raport (${col.toUpperCase()}) sekaligus hitung ulang Nilai Raport otomatis?`)) return;
+
+      const [{ data: siswaSek }, { data: existingNilai }, { data: cfgAll }] = await Promise.all([
+        window.sb.from("siswa").select("id, nisn, kelas").eq("sekolah_id", STATE.sekolah.id),
+        window.sb.from("nilai_rapor").select("*").eq("sekolah_id", STATE.sekolah.id).eq("mapel", mapel),
+        window.sb.from("konfigurasi_nilai").select("*").eq("sekolah_id", STATE.sekolah.id).eq("mapel", mapel)
+      ]);
+      const mapSiswa = {};
+      (siswaSek || []).forEach(s => mapSiswa[String(s.nisn || "").trim().toUpperCase()] = s);
+      const mapNilai = {};
+      (existingNilai || []).forEach(n => mapNilai[`${n.siswa_id}|${n.kelas}`] = n);
+      const mapCfg = {};
+      (cfgAll || []).forEach(c => mapCfg[c.kelas] = c);
+
+      const rows = [];
+      CBT_HASIL_CURRENT.forEach(h => {
+        const sw = mapSiswa[String(h.nisn || "").trim().toUpperCase()];
+        if (!sw) return;
+        const prev = mapNilai[`${sw.id}|${sw.kelas}`] || {};
+        const cfg = mapCfg[sw.kelas] || { bobot_uh: 50, bobot_uts: 25, bobot_uas: 25 };
+        const bUh = Number(cfg.bobot_uh ?? 50), bUts = Number(cfg.bobot_uts ?? 25), bUas = Number(cfg.bobot_uas ?? 25);
+
+        const obj = {
+          sekolah_id: STATE.sekolah.id, siswa_id: sw.id, kelas: sw.kelas, mapel,
+          uh_1: prev.uh_1 ?? null, uh_2: prev.uh_2 ?? null, uh_3: prev.uh_3 ?? null, uh_4: prev.uh_4 ?? null, uh_5: prev.uh_5 ?? null,
+          uts_1: prev.uts_1 ?? null, uas_1: prev.uas_1 ?? null,
+          uh_6: prev.uh_6 ?? null, uh_7: prev.uh_7 ?? null, uh_8: prev.uh_8 ?? null, uh_9: prev.uh_9 ?? null, uh_10: prev.uh_10 ?? null,
+          uts_2: prev.uts_2 ?? null, uas_2: prev.uas_2 ?? null
+        };
+        obj[col] = Math.round(Number(h.skor) || 0);
+
+        const uh1 = [obj.uh_1, obj.uh_2, obj.uh_3, obj.uh_4, obj.uh_5].filter(v => v !== null);
+        const has1 = uh1.length || obj.uts_1 !== null || obj.uas_1 !== null;
+        obj.nilai_raport_1 = has1 ? Math.round(((uh1.length ? uh1.reduce((a, b) => a + b, 0) / uh1.length : 0) * (bUh / 100)) + ((obj.uts_1 || 0) * (bUts / 100)) + ((obj.uas_1 || 0) * (bUas / 100))) : null;
+
+        const uh2 = [obj.uh_6, obj.uh_7, obj.uh_8, obj.uh_9, obj.uh_10].filter(v => v !== null);
+        const has2 = uh2.length || obj.uts_2 !== null || obj.uas_2 !== null;
+        obj.nilai_raport_2 = has2 ? Math.round(((uh2.length ? uh2.reduce((a, b) => a + b, 0) / uh2.length : 0) * (bUh / 100)) + ((obj.uts_2 || 0) * (bUts / 100)) + ((obj.uas_2 || 0) * (bUas / 100))) : null;
+
+        rows.push(obj);
+      });
+      if (!rows.length) return alert("Tidak ada NISN yang cocok dengan data siswa aktif.");
+      const { error } = await window.sb.from("nilai_rapor").upsert(rows, { onConflict: "siswa_id,kelas,mapel" });
+      if (error) return alert("Gagal mengirim ke Leger: " + error.message);
+      alert(`Berhasil mengirim ${rows.length} nilai ke Leger (${mapel} — ${col.toUpperCase()}) dan Nilai Raport otomatis dihitung ulang!`);
+    }
+
+    // ==================== CETAK SOAL CBT PDF (UNTUK SISWA TANPA HP / KENDALA PERANGKAT) ====================
+    function buildCetakSoalCbtHtml(meta, soalList, withKunci) {
+      const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const fmtArab = (s) => esc(s).replace(/([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\uFD3E\uFD3F\s]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\uFD3E\uFD3F])/g, '<span style="font-family:\'Noto Naskh Arabic\',\'Amiri\',\'Traditional Arabic\',serif;font-size:1.25em;direction:rtl;unicode-bidi:embed;">$1</span>');
+
+      const headerSiswa = `
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:10.5pt;">
+          <tr>
+            <td style="width:50%;border:1px solid #000;padding:6px 8px;"><strong>Mata Pelajaran:</strong> ${esc(meta.mapel)}<br><strong>Kelas / Kategori:</strong> ${esc(meta.kelas)} / ${esc(meta.kategori || "UH")}</td>
+            <td style="width:50%;border:1px solid #000;padding:6px 8px;"><strong>Nama Siswa:</strong> ...............................................<br><strong>NISN / Kelas:</strong> .......................... / ..............</td>
+          </tr>
+          <tr>
+            <td colspan="2" style="border:1px solid #000;padding:5px 8px;font-size:9.5pt;background:#f8fafc;">
+              <strong>Petunjuk:</strong> Kerjakan dengan jujur dan teliti. Durasi: <strong>${meta.durasi || 60} Menit</strong>. Beri tanda silang (X) pada jawaban yang paling tepat (untuk PG Kompleks boleh memilih lebih dari satu jawaban).
+            </td>
+          </tr>
+        </table>`;
+
+      const itemsHtml = (soalList || []).map((s, idx) => {
+        const tipe = (s.tipe || "pg").toLowerCase();
+        const isArab = !!meta.mode_arab || !!s.arab;
+        const imgQ = s.gambar ? `<div style="margin:6px 0;"><img src="${s.gambar}" style="max-width:260px;max-height:170px;border:1px solid #999;" /></div>` : "";
+        const qBody = isArab
+          ? `<div dir="rtl" style="font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:14pt;line-height:2.0;text-align:right;">${esc(s.pertanyaan)}</div>`
+          : `<div style="line-height:1.6;">${fmtArab(s.pertanyaan)}</div>`;
+
+        let opsiHtml = "";
+        if (tipe === "bs") {
+          opsiHtml = `<div style="margin-top:4px;font-size:10.5pt;">[ &nbsp; ] <strong>B.</strong> Benar &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] <strong>S.</strong> Salah</div>`;
+        } else {
+          opsiHtml = `<div style="margin-top:5px;padding-left:6px;">` + ["A", "B", "C", "D"].map(k => {
+            const txt = String(s.opsi?.[k] || "");
+            const oImg = s.opsi_gambar?.[k] || "";
+            if (!txt && !oImg) return "";
+            const optArab = isArab || hasArabicChars(txt);
+            return `<div style="margin-bottom:4px;${optArab ? "direction:rtl;text-align:right;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:13pt;line-height:1.9;" : "line-height:1.45;"}">
+              <strong>${k}.</strong> ${optArab ? esc(txt) : fmtArab(txt)}
+              ${oImg ? `<br><img src="${oImg}" style="max-width:160px;max-height:100px;border:1px solid #999;margin-top:3px;" />` : ""}
+            </div>`;
+          }).join("") + `</div>`;
+        }
+
+        const tipeTag = tipe === "bs" ? " <em>(Benar/Salah)</em>" : (tipe === "pgk" ? " <em>(PG Kompleks — pilih &gt;1)</em>" : "");
+        return `<div style="margin-bottom:12px;page-break-inside:avoid;">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="font-weight:bold;min-width:24px;">${idx + 1}.</div>
+            <div style="flex:1;">${qBody}${tipeTag}${imgQ}${opsiHtml}</div>
+          </div>
+        </div>`;
+      }).join("");
+
+      let kunciHtml = "";
+      if (withKunci) {
+        const kRows = (soalList || []).map((s, idx) => `<tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td style="text-align:center;">${(s.tipe || "pg").toUpperCase()}</td>
+          <td style="text-align:center;"><strong>${s.anulir ? "ANULIR (BONUS)" : esc(s.kunci || "-")}</strong></td>
+          <td style="text-align:center;">${Number(s.bobot) || 1}</td>
+        </tr>`).join("");
+        kunciHtml = `<div style="page-break-before:always;margin-top:16px;">
+          <h3 style="text-align:center;margin-bottom:8px;">KUNCI JAWABAN &amp; BOBOT POIN (KHUSUS GURU)</h3>
+          <table><thead><tr><th>No</th><th>Tipe</th><th>Kunci Jawaban</th><th>Bobot</th></tr></thead><tbody>${kRows}</tbody></table>
+        </div>`;
+      }
+
+      return headerSiswa + itemsHtml + kunciHtml;
+    }
+
+    function cetakSoalCbtPdf(withKunci) {
+      if (!CBT_SOAL.length) return alert("Belum ada butir soal di editor untuk dicetak.");
+      const meta = {
+        judul: document.getElementById("cbtJudul").value.trim() || "NASKAH SOAL UJIAN",
+        mapel: document.getElementById("cbtMapel").value.trim() || "-",
+        kelas: document.getElementById("cbtKelas").value.trim() || STATE.kelasAktif,
+        kategori: document.getElementById("cbtKategori").value || "UH",
+        durasi: document.getElementById("cbtDurasi").value || 60,
+        mode_arab: !!document.getElementById("cbtModeArab").checked
+      };
+      window.cetakDokumenResmi({
+        sekolah: STATE.sekolah, profil: STATE.profil,
+        judul: (withKunci ? "NASKAH SOAL & KUNCI — " : "NASKAH SOAL UJIAN — ") + meta.judul.toUpperCase(),
+        subJudul: `Tahun Ajaran ${STATE.sekolah.tahun_ajaran || "-"} • Semester ${STATE.sekolah.semester || "-"}`,
+        kontenHTML: buildCetakSoalCbtHtml(meta, CBT_SOAL, withKunci)
+      });
+    }
+
+    function cetakPaketCbtById(paketId, withKunci) {
+      const p = (window._CBT_PAKETS || []).find(x => x.id === paketId);
+      if (!p) return alert("Paket tidak ditemukan.");
+      const meta = {
+        judul: p.judul_ujian, mapel: p.mata_pelajaran, kelas: p.kelas,
+        kategori: p.kategori || "UH", durasi: p.durasi_menit, mode_arab: !!p.mode_arab
+      };
+      window.cetakDokumenResmi({
+        sekolah: STATE.sekolah, profil: STATE.profil,
+        judul: "NASKAH SOAL UJIAN — " + meta.judul.toUpperCase(),
+        subJudul: `Tahun Ajaran ${p.tahun_ajaran || STATE.sekolah.tahun_ajaran || "-"} • Kode Sesi: ${p.kode_ujian}`,
+        kontenHTML: buildCetakSoalCbtHtml(meta, p.soal_json || [], withKunci)
+      });
     }
 
     function exportHasilCbtXlsx() {
-      if (!CBT_HASIL_CURRENT.length) return alert("Belum ada data hasil ujian untuk diunduh.");
+      if (!CBT_HASIL_CURRENT.length) return alert("Belum ada data hasil ujian.");
       const rows = CBT_HASIL_CURRENT.map((h, i) => ({
         No: i + 1, NISN: h.nisn, Nama_Siswa: h.nama_siswa, Kelas: h.kelas,
         Skor: h.skor, Benar: h.jumlah_benar, Salah: h.jumlah_salah, Total_Soal: h.total_soal,
         Offline_Valid: h.mode_offline_valid ? "YA" : "TIDAK", Pelanggaran: h.pelanggaran_keluar,
-        Waktu_Kirim: new Date(h.waktu_selesai).toLocaleString("id-ID")
+        Catatan_Guru: h.catatan_guru || "", Waktu_Kirim: new Date(h.waktu_selesai).toLocaleString("id-ID")
       }));
-      window.exportToXlsx(`Hasil_CBT_${CBT_HASIL_JUDUL.replace(/[^a-zA-Z0-9]+/g,"_")}.xlsx`, { Hasil_CBT: rows });
+      const nm = (CBT_HASIL_PAKET?.judul_ujian || "CBT").replace(/[^a-zA-Z0-9]+/g, "_");
+      window.exportToXlsx(`Hasil_CBT_${nm}.xlsx`, { Hasil_CBT: rows });
     }
 
     async function logout() { await window.sb.auth.signOut(); window.location.href = "index.html"; }
