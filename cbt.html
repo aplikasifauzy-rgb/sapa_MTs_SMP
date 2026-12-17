@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SAPA MTs/SMP — Portal Ujian CBT Offline</title>
+  <link rel="stylesheet" href="assets/style.css?v=9.1" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div style="font-weight:800;font-size:15px;">SAPA MTs / SMP — CBT OFFLINE</div>
+      <div id="cbtSubInfo" style="font-size:11.5px;color:#d1fae5;">Ujian Terkunci Anti-Curang (Terhubung SAPA GREGED)</div>
+    </div>
+    <div id="netPill" class="badge badge-yellow">Memeriksa Jaringan...</div>
+  </header>
+
+  <main style="max-width:860px;margin:18px auto;padding:0 14px;">
+    <section id="faseUnduh" class="card">
+      <div class="card-header">
+        <div class="card-title">Langkah 1 — Unduh Paket Soal (Wajib Online)</div>
+        <a href="index.html" class="btn btn-outline btn-sm">Beranda</a>
+      </div>
+      <p style="font-size:13px;color:#475569;margin-bottom:14px;">
+        Masukkan <strong>NISN</strong> dan <strong>Kode Ujian</strong> dari guru saat internet aktif. Setelah soal terunduh, Anda <strong>wajib memutus internet (Mode Pesawat)</strong> untuk mulai mengerjakan.
+      </p>
+      <div class="form-group"><label>NISN Siswa *</label><input id="inNisn" class="input" placeholder="Contoh: 0081234501" autocomplete="off" /></div>
+      <div class="form-group"><label>Kode Ujian dari Guru *</label><input id="inKode" class="input" placeholder="Contoh: MTK7-PTS26" style="text-transform:uppercase;font-weight:700;" autocomplete="off" /></div>
+      <div id="errUnduh" class="alert-box alert-error hidden"></div>
+      <button id="btnUnduh" class="btn btn-blue" style="width:100%;" onclick="unduhPaketSoal()">Unduh Paket Soal dari SAPA</button>
+    </section>
+
+    <section id="faseTungguOffline" class="card hidden">
+      <div class="card-header"><div class="card-title">Langkah 2 — Putuskan Koneksi Internet (Wajib Offline)</div></div>
+      <div id="infoPaketSiap" class="alert-box alert-success"></div>
+      <div id="boxStatusKoneksi" class="alert-box alert-error" style="font-weight:700;text-align:center;font-size:14.5px;">
+        INTERNET MASIH AKTIF! Aktifkan Mode Pesawat (Matikan WiFi &amp; Data Seluler) untuk membuka tombol Mulai Ujian.
+      </div>
+      <button id="btnMulaiUjian" class="btn btn-green" style="width:100%;" disabled onclick="mulaiUjianTerkunci()">
+        MULAI UJIAN (MENUNGGU OFFLINE...)
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" style="width:100%;margin-top:10px;" onclick="batalUnduh()">Ganti NISN / Kode Ujian</button>
+    </section>
+
+    <section id="faseUjian" class="hidden">
+      <div class="card flex-between">
+        <div>
+          <strong id="ujianJudul" style="color:#064e3b;font-size:15px;"></strong><br>
+          <span id="ujianTimer" style="color:#dc2626;font-weight:800;font-size:15px;">Sisa Waktu: 00:00</span>
+        </div>
+        <div class="flex" style="gap:8px;align-items:center;">
+          <span id="badgePelanggaran" class="badge badge-green">Pelanggaran: 0</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="keluarDenganPin()">Keluar (PIN)</button>
+        </div>
+      </div>
+
+      <div id="soalContainer" class="card"></div>
+
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="gantiSoal(-1)">&larr; Sebelumnya</button>
+          <span id="progressJawab" style="font-size:13px;font-weight:700;color:#064e3b;">0 / 0 Terjawab</span>
+          <button type="button" class="btn btn-blue btn-sm" onclick="gantiSoal(1)">Berikutnya &rarr;</button>
+        </div>
+        <div id="navNomor" class="cbt-nav-grid"></div>
+        <button type="button" class="btn btn-yellow" style="width:100%;margin-top:14px;" onclick="selesaiUjian(false)">
+          Selesai &amp; Kunci Jawaban
+        </button>
+      </div>
+    </section>
+
+    <section id="faseKirim" class="card hidden">
+      <div class="card-header"><div class="card-title">Langkah 4 — Kirim Jawaban ke SAPA MTs / SMP</div></div>
+      <div class="alert-box alert-success">
+        Jawaban Anda telah terkunci di perangkat. Sekarang <strong>matikan Mode Pesawat / nyalakan WiFi atau Data Seluler</strong>, lalu tekan tombol Kirim di bawah ini.
+      </div>
+      <div id="ringkasKirim" style="font-size:13.5px;color:#334155;margin-bottom:12px;"></div>
+      <div id="hasilKirimBox" class="alert-box hidden"></div>
+      <button id="btnKirim" class="btn btn-blue" style="width:100%;" onclick="kirimJawabanKeServer()">Kirim Jawaban ke Server SAPA</button>
+    </section>
+  </main>
+
+  <div id="overlayOnlineBlokir" class="hidden" style="position:fixed;inset:0;background:rgba(153,27,27,0.97);color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+    <h2 style="font-size:24px;margin-bottom:10px;">PELANGGARAN TERDETEKSI!</h2>
+    <p style="font-size:15px;max-width:440px;line-height:1.6;">
+      Koneksi Internet terdeteksi aktif saat ujian sedang berlangsung. Pelanggaran telah dicatat.<br><br>
+      <strong>Segera aktifkan Mode Pesawat (matikan WiFi &amp; Data Seluler)</strong> untuk melanjutkan mengerjakan soal.
+    </p>
+  </div>
+
+  <script>
+    const sb = window.supabase.createClient(window.APP_CONFIG.SUPABASE_URL, window.APP_CONFIG.SUPABASE_PUBLISHABLE_KEY);
+    const STORAGE_KEY = "sapa_mts_smp_cbt_v1";
+    let S = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      fase: "unduh", siswa: null, paket: null, jawaban: {}, idx: 0,
+      pelanggaran: 0, modeOfflineValid: true, sisaDetik: 0, waktuMulai: null, waktuSelesai: null
+    };
+    let timerInt = null;
+    let lastOnlinePenaltyAt = 0;
+
+    function saveS() { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }
+    function isDeviceOffline() {
+      if (window.AndroidCBT && typeof window.AndroidCBT.isOffline === "function") {
+        return !!window.AndroidCBT.isOffline();
+      }
+      return !navigator.onLine;
+    }
+
+    function updateNetworkUI() {
+      const offline = isDeviceOffline();
+      const pill = document.getElementById("netPill");
+      pill.textContent = offline ? "MODE OFFLINE (AMAN)" : "ONLINE";
+      pill.className = "badge " + (offline ? "badge-green" : "badge-red");
+
+      if (S.fase === "tunggu_offline") {
+        const btn = document.getElementById("btnMulaiUjian");
+        const box = document.getElementById("boxStatusKoneksi");
+        btn.disabled = !offline;
+        btn.textContent = offline ? "MULAI KERJAKAN UJIAN (TERKUNCI OFFLINE)" : "MULAI UJIAN (MATIKAN INTERNET DULU)";
+        box.className = "alert-box " + (offline ? "alert-success" : "alert-error");
+        box.textContent = offline
+          ? "Perangkat terdeteksi 100% OFFLINE! Silakan tekan tombol di bawah untuk memulai ujian."
+          : "INTERNET MASIH AKTIF! Aktifkan Mode Pesawat (Matikan WiFi & Data) agar tombol Mulai terbuka.";
+      }
+
+      if (S.fase === "ujian") {
+        const ov = document.getElementById("overlayOnlineBlokir");
+        if (!offline) {
+          const now = Date.now();
+          if (now - lastOnlinePenaltyAt > 5000) {
+            lastOnlinePenaltyAt = now;
+            S.pelanggaran += 1;
+            S.modeOfflineValid = false;
+            saveS();
+            updatePelanggaranBadge();
+          }
+          ov.classList.remove("hidden");
+        } else {
+          ov.classList.add("hidden");
+        }
+      }
+    }
+
+    function updatePelanggaranBadge() {
+      const b = document.getElementById("badgePelanggaran");
+      if (!b) return;
+      b.textContent = "Pelanggaran: " + S.pelanggaran;
+      b.className = "badge " + (S.pelanggaran > 0 ? "badge-red" : "badge-green");
+    }
+
+    window.onNativeNetworkChange = function () { updateNetworkUI(); };
+    window.onNativeViolation = function (alasan) {
+      if (S.fase !== "ujian") return;
+      S.pelanggaran += 1;
+      saveS();
+      updatePelanggaranBadge();
+      alert("PERINGATAN ANTI-CURANG: " + alasan + " (Total pelanggaran: " + S.pelanggaran + ")");
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && S.fase === "ujian") {
+        S.pelanggaran += 1; saveS(); updatePelanggaranBadge();
+      }
+    });
+
+    window.addEventListener("online", updateNetworkUI);
+    window.addEventListener("offline", updateNetworkUI);
+    setInterval(updateNetworkUI, 1800);
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    async function unduhPaketSoal() {
+      const nisn = document.getElementById("inNisn").value.trim();
+      const kode = document.getElementById("inKode").value.trim().toUpperCase();
+      const err = document.getElementById("errUnduh");
+      const btn = document.getElementById("btnUnduh");
+      err.classList.add("hidden");
+
+      if (!nisn || !kode) { err.textContent = "Isi NISN dan Kode Ujian terlebih dahulu."; err.classList.remove("hidden"); return; }
+      if (isDeviceOffline()) { err.textContent = "Perangkat sedang offline. Nyalakan internet sebentar untuk mengunduh soal."; err.classList.remove("hidden"); return; }
+
+      btn.disabled = true; btn.textContent = "Mengunduh paket soal...";
+      try {
+        const { data, error } = await sb.rpc("cbt_ambil_paket_siswa", { p_nisn: nisn, p_kode_ujian: kode });
+        if (error || !data?.ok) throw new Error(error?.message || data?.error || "Gagal mengunduh paket soal.");
+        const paket = data.paket;
+        if (paket.acak_soal && Array.isArray(paket.soal)) {
+          paket.soal = shuffleArr(paket.soal);
+        }
+        S = {
+          fase: "tunggu_offline", siswa: data.siswa, paket, jawaban: {}, idx: 0,
+          pelanggaran: 0, modeOfflineValid: true, sisaDetik: (paket.durasi_menit || 60) * 60,
+          waktuMulai: null, waktuSelesai: null
+        };
+        saveS();
+        renderFase();
+      } catch (e) {
+        err.textContent = e.message; err.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Unduh Paket Soal dari SAPA";
+      }
+    }
+
+    function batalUnduh() {
+      if (!confirm("Batalkan paket soal ini dan kembali ke halaman awal?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function mulaiUjianTerkunci() {
+      if (!isDeviceOffline()) return alert("Wajib OFFLINE (Mode Pesawat) sebelum memulai ujian!");
+      S.fase = "ujian";
+      S.waktuMulai = new Date().toISOString();
+      saveS();
+      if (window.AndroidCBT && typeof window.AndroidCBT.startExamLock === "function") {
+        window.AndroidCBT.startExamLock(S.paket.pin_pengawas || "123456");
+      }
+      renderFase();
+    }
+
+    function hasArabicText(str) {
+      return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(str || ""));
+    }
+    function formatMixedArabic(str) {
+      const safe = String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      return safe.replace(/([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\uFD3E\uFD3F\s]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\uFD3E\uFD3F])/g,
+        '<span class="arabic-inline">$1</span>');
+    }
+
+    function renderSoal() {
+      const soal = S.paket.soal[S.idx];
+      if (!soal) return;
+      const dipilih = S.jawaban[soal.id] || "";
+      const isFullArab = !!S.paket.mode_arab || !!soal.arab;
+      const qHtml = isFullArab
+        ? `<div class="arabic-text" dir="rtl" style="font-weight:600;margin-bottom:14px;white-space:pre-wrap;">${String(soal.pertanyaan||"").replace(/</g,"&lt;")}</div>`
+        : `<div style="font-size:16px;font-weight:600;margin-bottom:14px;line-height:1.85;white-space:pre-wrap;">${formatMixedArabic(soal.pertanyaan)}</div>`;
+
+      document.getElementById("soalContainer").innerHTML = `
+        <div style="font-size:13px;color:#065f46;font-weight:700;margin-bottom:6px;">Soal ${S.idx + 1} dari ${S.paket.soal.length}</div>
+        ${qHtml}
+        ${["A","B","C","D"].map(k => {
+          if (!soal.opsi?.[k]) return "";
+          const optTxt = String(soal.opsi[k]);
+          const optArab = isFullArab || hasArabicText(optTxt);
+          return `<button type="button" class="cbt-opt-btn ${dipilih===k?"selected":""} ${optArab?"is-arabic":""}" onclick="pilihJawaban('${soal.id}','${k}')">
+            <strong>${k}.</strong> <span class="opt-txt">${optArab ? optTxt.replace(/</g,"&lt;") : formatMixedArabic(optTxt)}</span>
+          </button>`;
+        }).join("")}
+      `;
+      const terjawab = Object.keys(S.jawaban).length;
+      document.getElementById("progressJawab").textContent = `${terjawab} / ${S.paket.soal.length} Terjawab`;
+      document.getElementById("navNomor").innerHTML = S.paket.soal.map((q, i) => `
+        <button type="button" class="cbt-num-btn ${S.jawaban[q.id]?"answered":""} ${i===S.idx?"current":""}" onclick="S.idx=${i};saveS();renderSoal();">${i+1}</button>
+      `).join("");
+    }
+
+    function pilihJawaban(id, k) { S.jawaban[id] = k; saveS(); renderSoal(); }
+    function gantiSoal(d) { S.idx = Math.max(0, Math.min(S.paket.soal.length - 1, S.idx + d)); saveS(); renderSoal(); }
+
+    function keluarDenganPin() {
+      const pin = prompt("Masukkan PIN Pengawas untuk membuka kunci ujian:");
+      if (pin === (S.paket.pin_pengawas || "123456")) {
+        selesaiUjian(true);
+      } else if (pin !== null) {
+        alert("PIN Pengawas salah!");
+      }
+    }
+
+    function selesaiUjian(paksa) {
+      const terjawab = Object.keys(S.jawaban).length;
+      if (!paksa && !confirm(`Anda telah menjawab ${terjawab} dari ${S.paket.soal.length} soal. Kunci jawaban dan selesaikan ujian sekarang?`)) return;
+      clearInterval(timerInt);
+      S.fase = "kirim";
+      S.waktuSelesai = new Date().toISOString();
+      saveS();
+      document.getElementById("overlayOnlineBlokir").classList.add("hidden");
+      if (window.AndroidCBT && typeof window.AndroidCBT.stopExamLock === "function") {
+        window.AndroidCBT.stopExamLock();
+      }
+      renderFase();
+    }
+
+    async function kirimJawabanKeServer() {
+      if (isDeviceOffline()) return alert("Perangkat masih OFFLINE! Matikan Mode Pesawat / nyalakan WiFi atau Data terlebih dahulu.");
+      const btn = document.getElementById("btnKirim");
+      const box = document.getElementById("hasilKirimBox");
+      btn.disabled = true; btn.textContent = "Mengirim jawaban...";
+      try {
+        const { data, error } = await sb.rpc("cbt_kirim_hasil_siswa", {
+          p_nisn: S.siswa.nisn,
+          p_kode_ujian: S.paket.kode_ujian,
+          p_jawaban: S.jawaban,
+          p_pelanggaran: S.pelanggaran,
+          p_mode_offline_valid: S.modeOfflineValid,
+          p_perangkat_info: navigator.userAgent,
+          p_waktu_mulai: S.waktuMulai,
+          p_waktu_selesai: S.waktuSelesai
+        });
+        if (error || !data?.ok) throw new Error(error?.message || data?.error || "Gagal mengirim jawaban.");
+        box.className = "alert-box alert-success";
+        box.innerHTML = `<strong>Jawaban berhasil diterima oleh server SAPA!</strong>` +
+          (data.tampilkan_nilai ? `<br>Nilai Anda: <strong style="font-size:18px;">${data.skor}</strong> (Benar ${data.jumlah_benar} dari ${data.total_soal} soal)` : `<br>Nilai akan diumumkan oleh guru pengampu.`);
+        box.classList.remove("hidden");
+        localStorage.removeItem(STORAGE_KEY);
+        btn.textContent = "Terkirim — Selesai";
+      } catch (e) {
+        box.className = "alert-box alert-error";
+        box.textContent = "Gagal mengirim: " + e.message;
+        box.classList.remove("hidden");
+        btn.disabled = false; btn.textContent = "Coba Kirim Ulang";
+      }
+    }
+
+    function renderFase() {
+      ["faseUnduh","faseTungguOffline","faseUjian","faseKirim"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      if (S.fase === "unduh") document.getElementById("faseUnduh").classList.remove("hidden");
+      if (S.fase === "tunggu_offline") {
+        document.getElementById("faseTungguOffline").classList.remove("hidden");
+        document.getElementById("infoPaketSiap").innerHTML =
+          `Siswa: <strong>${S.siswa.nama_siswa}</strong> (Kelas ${S.siswa.kelas} • NISN ${S.siswa.nisn})<br>` +
+          `Ujian: <strong>${S.paket.judul_ujian}</strong> — ${S.paket.mata_pelajaran} (${S.paket.soal.length} Soal, ${S.paket.durasi_menit} Menit)`;
+      }
+      if (S.fase === "ujian") {
+        document.getElementById("faseUjian").classList.remove("hidden");
+        document.getElementById("ujianJudul").textContent = `${S.paket.judul_ujian} — ${S.siswa.nama_siswa}`;
+        updatePelanggaranBadge();
+        renderSoal();
+        clearInterval(timerInt);
+        timerInt = setInterval(() => {
+          S.sisaDetik--;
+          saveS();
+          const m = String(Math.floor(Math.max(0, S.sisaDetik) / 60)).padStart(2, "0");
+          const d = String(Math.max(0, S.sisaDetik) % 60).padStart(2, "0");
+          document.getElementById("ujianTimer").textContent = `Sisa Waktu: ${m}:${d}`;
+          if (S.sisaDetik <= 0) selesaiUjian(true);
+        }, 1000);
+      }
+      if (S.fase === "kirim") {
+        document.getElementById("faseKirim").classList.remove("hidden");
+        document.getElementById("ringkasKirim").innerHTML =
+          `Siswa: <strong>${S.siswa.nama_siswa}</strong> (${S.siswa.nisn}) • Terjawab: <strong>${Object.keys(S.jawaban).length}/${S.paket.soal.length}</strong> • Pelanggaran: <strong>${S.pelanggaran}</strong>`;
+      }
+      updateNetworkUI();
+    }
+    renderFase();
+  </script>
+</body>
+</html>
